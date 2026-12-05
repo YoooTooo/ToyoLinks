@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Kami × Nihongo — ゲームと小さな冒険を通して日本語を学ぼう。">
+  <title>Explore Sakuramiya | Kami × Nihongo</title>
+  <link rel="icon" href="/assets/favicon.ico"><link rel="stylesheet" href="style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7NSKGZ7J09"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7NSKGZ7J09');</script>
+</head>
+<body>
+  <script src="omikuji_data.js"></script>
+  <header class="mobile-header"><a class="mobile-brand" href="#top"><img src="assets/icon.png" alt=""><span>Kami × Nihongo</span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="sr-only">メニューを開く</span><span></span><span></span><span></span></button></header>
+  <aside class="sidebar" id="site-nav">
+    <a class="brand" href="/"><img src="assets/icon.png" alt="Kami × Nihongo"><strong>Kami × Nihongo</strong><span>Back to Shrine Home</span></a>
+    <nav aria-label="施設メニュー"><p class="nav-kicker">WORLD MAP</p><a class="nav-item is-active" href="#shrine"><span class="nav-icon">⛩</span><span><b>神社</b><small>Shrine · Omikuji</small></span></a><span class="nav-item is-locked"><span class="nav-icon">校</span><span><b>星ヶ峰学園</b><small>Coming Soon</small></span></span><span class="nav-item is-locked"><span class="nav-icon">森</span><span><b>修練の森</b><small>Coming Soon</small></span></span><span class="nav-item is-locked"><span class="nav-icon">場</span><span><b>競技場</b><small>Coming Soon</small></span></span><span class="nav-item is-locked"><span class="nav-icon">本</span><span><b>図書館</b><small>Coming Soon</small></span></span><span class="nav-item is-locked"><span class="nav-icon">駅</span><span><b>桜宮駅</b><small>External Content</small></span></span></nav>
+    <div class="social-links"><a href="https://www.youtube.com/@kamixnihongo" target="_blank" rel="noopener noreferrer">YouTube</a><a href="https://www.instagram.com/japanese_otaku_teacher_toyo/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.tiktok.com/@kami.nihongo" target="_blank" rel="noopener noreferrer">TikTok</a></div><a class="privacy-link" href="/privacy.html">Privacy Policy</a>
+  </aside>
+  <main class="world-shell" id="top">
+    <section class="map-card" aria-labelledby="map-title">
+      <div class="map-toolbar"><div><span class="live-dot"></span><span id="map-title">桜宮の里</span></div><span>Click the ground to walk</span></div>
+      <div class="world-map" id="world-map" tabindex="0" aria-label="桜宮の里のワールドマップ。地面をクリックするとアマテラスが移動します">
+        <div class="map-world" id="map-world">
+          <canvas id="terrain-canvas" width="1536" height="1152" aria-hidden="true"></canvas>
+          <div class="map-object-layer" id="map-object-layer"></div>
+          <div id="amaterasu-char" class="amaterasu" role="img" aria-label="アマテラス"></div>
+        </div>
+        <div class="map-hint"><span>●</span> Click / tap the ground to walk</div>
+      </div>
+    </section>
+    <section class="shrine-panel" id="shrine" aria-labelledby="shrine-title"><div class="shrine-copy"><p class="eyebrow">TODAY'S FORTUNE</p><h2 id="shrine-title">今日のことばを<br>神さまに聞いてみよう。</h2><p>一日一度のおみくじで、運勢と日本語の漢字に出会えます。</p></div><button class="omikuji-area" type="button" id="omikuji-box" aria-describedby="omikuji-message"><img src="assets/omikuji-box.svg" alt="" class="omikuji-box"><span class="omikuji-message" id="omikuji-message">おみくじを引く<small>DRAW YOUR FORTUNE</small></span></button></section>
+    <footer><p>Kami × Nihongo</p><a href="/privacy.html">Privacy Policy</a></footer>
+  </main>
+  <div id="omikuji-result" class="omikuji-result-container" role="dialog" aria-modal="true" aria-labelledby="result-omikuji"><div id="omikuji-paper" class="omikuji-paper-design omikuji-paper" tabindex="-1"><p class="omikuji-title">おみくじ</p><h2 id="result-omikuji">???</h2><p>(<span id="result-omikujiyomi">???</span> | <span id="result-omikujimeaning">???</span>)</p><div class="kanji-result"><strong id="result-kanji">?</strong><p>読み: <span id="result-yomi">???</span><br>意味: <span id="result-meaning">???</span></p></div><p id="result-jp">データエラーが発生しました。</p><p class="result-en" id="result-en">Data error occurred.</p><p id="omikuji-reset-message" class="reset-message">本日のおみくじは終了しました。リセットは正午（12時）です。</p><div class="omikuji-share-actions" aria-label="おみくじ結果の共有"><button id="omikuji-share" type="button"><span aria-hidden="true">↗</span> Share</button><button id="omikuji-download" type="button"><span aria-hidden="true">↓</span> Download</button></div><div id="omikuji-share-fallback" class="omikuji-share-fallback" role="status" hidden><span>Image sharing is unavailable. Download the image or copy this page URL.</span><button id="omikuji-copy-url" type="button">Copy URL</button></div><button class="close-result" type="button">閉じる</button></div></div>
+  <script src="exploration-map-data.js"></script><script src="pet-data.js"></script><script src="pet-companion.js"></script><script src="map-actions.js"></script><script src="world-map.js"></script><script src="interactive-elements.js"></script><script src="omikuji-share.js"></script><script src="amaterasu-movement.js"></script><script src="script.js"></script>
+</body></html>

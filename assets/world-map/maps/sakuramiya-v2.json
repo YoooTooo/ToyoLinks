@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "name": {"ja": "桜宮の里", "en": "Sakuramiya Village"},
+  "size": {"width": 1536, "height": 1152, "cellSize": 48},
+  "spawn": {"x": 760, "y": 930},
+  "fixedLayers": ["baseTerrain", "roads", "river", "bridge", "facilities"],
+  "randomLayers": ["grassDetail", "decorationSlots"],
+  "facilities": [
+    {"id":"shrine","x":765,"y":245,"assetId":"shrine","status":"published","destination":"#shrine"},
+    {"id":"school","x":455,"y":505,"assetId":"school","status":"coming-soon"},
+    {"id":"forest","x":220,"y":380,"assetId":"tree_large","status":"coming-soon"},
+    {"id":"arena","x":1090,"y":535,"assetId":"arena","status":"coming-soon"},
+    {"id":"library","x":760,"y":780,"assetId":"library","status":"coming-soon"},
+    {"id":"station","x":1160,"y":870,"assetId":"station","status":"coming-soon"}
+  ],
+  "dailySeed": {"timezone":"Asia/Tokyo","key":"YYYY-MM-DD + mapVersion"}
+}

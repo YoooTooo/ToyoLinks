@@ -1,150 +1,18 @@
-// =========================================================
-// amaterasu-movement.js: アマテラスの移動制御
-// =========================================================
-
-// グローバルな変数を window オブジェクトから取得 (script.jsで定義済み)
-window.isDragging = false; // 🚨 修正: window スコープで宣言し、グローバル化
-
-let isClick = true;
-let dragOffsetX = 0;
-let dragOffsetY = 0;
-
-// ユーティリティ関数
-window.getCurrentPosition = function () {
-    const style = window.getComputedStyle(amaterasu);
-    const matrix = new WebKitCSSMatrix(style.transform);
-    return { x: matrix.m41, y: matrix.m42 };
-};
-
-window.applyTransform = function (xOffset, yOffset) {
-    const transformValue = `translateX(${xOffset}px) translateY(${yOffset}px)`;
-    amaterasu.style.transition = `transform ${moveDuration}ms ease-in-out`;
-    amaterasu.style.transform = transformValue;
-};
-
-// =======================
-// ドラッグロジック
-// =======================
-
-const dragMove = (e) => handleDragMove(e);
-const endDrag = (e) => handleDragEnd(e);
-
-function startDrag(e) {
-    if (window.isSelecting) return;
-
-    e.stopPropagation();
-    isClick = true;
-    window.isDragging = true; // 🚨 修正: window.isDragging を使用
-    container.classList.add('dragging');
-
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-    const currentPos = getCurrentPosition();
-    let initialCharX = currentPos.x;
-    let initialCharY = currentPos.y;
-
-    // 幽体離脱防止のオフセット計算
-    const containerRect = container.getBoundingClientRect();
-    const clickXInContainer = clientX - containerRect.left;
-    const clickYInContainer = clientY - containerRect.top;
-
-    dragOffsetX = clickXInContainer - initialCharX;
-    dragOffsetY = clickYInContainer - initialCharY;
-
-    amaterasu.style.transition = 'none';
-
-    document.addEventListener('mousemove', dragMove);
-    document.addEventListener('touchmove', dragMove, { passive: false });
-    document.addEventListener('mouseup', endDrag);
-    document.addEventListener('touchend', endDrag);
-    document.addEventListener('touchcancel', endDrag);
-}
-
-function handleDragMove(e) {
-    if (!window.isDragging) return; // 🚨 修正: window.isDragging を使用
-    e.preventDefault();
-
-    const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-    const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-
-    const containerRect = container.getBoundingClientRect();
-    const clickXInContainer = clientX - containerRect.left;
-    const clickYInContainer = clientY - containerRect.top;
-
-    let newX = clickXInContainer - dragOffsetX;
-    let newY = clickYInContainer - dragOffsetY;
-
-    if (Math.abs(newX - getCurrentPosition().x) > 5 || Math.abs(newY - getCurrentPosition().y) > 5) {
-        isClick = false;
-    }
-
-    // 境界チェック
-    const maxX = containerRect.width - amaterasuWidth;
-    const minX = 0;
-    const maxY = 0;
-    const containerBottomY = containerRect.height;
-    const minY = -(containerBottomY - amaterasuHeight - INITIAL_BOTTOM_OFFSET);
-
-    newX = Math.max(minX, Math.min(maxX, newX));
-    newY = Math.min(maxY, newY);
-
-    amaterasu.style.transform = `translateX(${newX}px) translateY(${newY}px)`;
-}
-
-function handleDragEnd(e) {
-    if (!window.isDragging) return; // 🚨 修正
-
-    document.removeEventListener('mousemove', dragMove);
-    document.removeEventListener('touchmove', dragMove);
-    document.removeEventListener('mouseup', endDrag);
-    document.removeEventListener('touchend', endDrag);
-    document.removeEventListener('touchcancel', endDrag);
-
-    window.isDragging = false; // 🚨 修正
-    container.classList.remove('dragging');
-
-    // タップ時（isClick=true）は移動しない
-}
-
-// =======================
-// 背景クリックロジック
-// =======================
-
-function handleBackgroundClick(e) {
-    // キャラクター自体、またはホバー要素をクリックした場合は無視
-    if (e.target.closest('#amaterasu-char') || e.target.closest('.torii-link') || e.target.closest('.omikuji-area')) {
-        return;
-    }
-
-    const clickX = e.clientX;
-    const clickY = e.clientY;
-    const containerRect = container.getBoundingClientRect();
-
-    // X方向の移動量計算 (クリック位置をキャラクターの中心にする)
-    const relativeClickX = clickX - containerRect.left;
-    const targetX = relativeClickX - (amaterasuWidth / 2);
-
-    // Y方向の移動量計算 (クリック位置にキャラクターの足元を合わせる)
-    const bottomOfContainer = containerRect.top + containerRect.height;
-    const distance_from_bottom = bottomOfContainer - clickY;
-    const y_offset_from_bottom = distance_from_bottom - INITIAL_BOTTOM_OFFSET;
-    let targetY = -y_offset_from_bottom;
-
-    // 境界チェックの適用
-    const maxY = 0;
-    const containerBottomY = containerRect.height;
-    const minY = -(containerBottomY - amaterasuHeight - INITIAL_BOTTOM_OFFSET);
-
-    targetY = Math.min(maxY, targetY);
-    targetY = Math.max(minY, targetY);
-
-    applyTransform(targetX, targetY);
-}
-
-// メインのセットアップ関数 (script.jsから呼び出される)
-window.setupAmaterasuMovement = function () {
-    amaterasu.addEventListener('mousedown', startDrag);
-    amaterasu.addEventListener('touchstart', startDrag, { passive: true });
-    container.addEventListener('click', handleBackgroundClick);
+// Click/tap movement in logical world coordinates; the existing Amaterasu artwork is retained.
+window.setupAmaterasuMovement=function(){
+  const map=document.getElementById('map-world'),viewport=document.getElementById('world-map'),data=window.getActiveMapData?window.getActiveMapData():window.ACTIVE_MAP_DATA;
+  if(!map||!window.amaterasu)return;
+  let position={x:data.spawn.x,y:data.spawn.y},animation=0,pointerStart=null,facing='down',moveCompletion=null;
+  function setFacing(dx,dy){if(Math.abs(dx)>Math.abs(dy))facing=dx<0?'left':'right';else if(Math.abs(dy)>0)facing=dy<0?'up':'down';amaterasu.dataset.facing=facing}
+  function render(){amaterasu.style.left=`${position.x/data.width*100}%`;amaterasu.style.top=`${position.y/data.height*100}%`;amaterasu.style.zIndex=String(100+Math.round(position.y));window.dispatchEvent(new CustomEvent('amaterasu-position',{detail:{position:{...position},moving:amaterasu.classList.contains('is-moving'),facing}}))}
+  const walkable=data.walkableMap||{bounds:{x:36,y:70,w:data.width-72,h:data.height-94},blocked:data.collisionRects||[]};
+  function blocked(point){return(walkable.blocked||[]).some(r=>point.x>r.x&&point.x<r.x+r.w&&point.y>r.y&&point.y<r.y+r.h)}
+  function clamp(target){const bounds=walkable.bounds||{x:36,y:70,w:data.width-72,h:data.height-94};target.x=Math.max(bounds.x,Math.min(bounds.x+bounds.w,target.x));target.y=Math.max(bounds.y,Math.min(bounds.y+bounds.h,target.y));if(blocked(target))return position;return target}
+  function moveTo(x,y){if(moveCompletion){moveCompletion();moveCompletion=null}return new Promise(resolve=>{const target=clamp({x,y});if(target===position){resolve();return}cancelAnimationFrame(animation);moveCompletion=resolve;const complete=()=>{const done=moveCompletion;moveCompletion=null;done?.()};const start={...position};setFacing(target.x-start.x,target.y-start.y);if(matchMedia('(prefers-reduced-motion:reduce)').matches){position=target;render();complete();return}const distance=Math.hypot(target.x-start.x,target.y-start.y),duration=Math.max(180,Math.min(1800,distance/240*1000)),began=performance.now();amaterasu.classList.add('is-moving');function frame(now){const t=Math.min(1,(now-began)/duration),ease=1-Math.pow(1-t,3);position.x=start.x+(target.x-start.x)*ease;position.y=start.y+(target.y-start.y)*ease;render();if(t<1&&!document.hidden)animation=requestAnimationFrame(frame);else{amaterasu.classList.remove('is-moving');render();complete()}}animation=requestAnimationFrame(frame)})}
+  function point(event){const rect=map.getBoundingClientRect();return{x:(event.clientX-rect.left)/rect.width*data.width,y:(event.clientY-rect.top)/rect.height*data.height}}
+  viewport.addEventListener('pointerdown',event=>{pointerStart={x:event.clientX,y:event.clientY,time:performance.now(),id:event.pointerId}});
+  viewport.addEventListener('pointerup',event=>{if(!pointerStart||pointerStart.id!==event.pointerId)return;const moved=Math.hypot(event.clientX-pointerStart.x,event.clientY-pointerStart.y),elapsed=performance.now()-pointerStart.time;if(!window.isShrinePraying&&!event.target.closest('button,a')&&moved<10&&elapsed<350){const p=point(event);moveTo(p.x,p.y)}pointerStart=null});
+  viewport.addEventListener('keydown',event=>{if(window.isShrinePraying)return;const d=36,target={...position};if(event.key==='ArrowLeft')target.x-=d;else if(event.key==='ArrowRight')target.x+=d;else if(event.key==='ArrowUp')target.y-=d;else if(event.key==='ArrowDown')target.y+=d;else return;event.preventDefault();moveTo(target.x,target.y)});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(animation);amaterasu.classList.remove('is-moving')}});
+  window.applyTransform=function(x){moveTo(x/map.clientWidth*data.width,position.y)};window.moveAmaterasuToMapPoint=(x,y)=>moveTo(x,y);window.getCurrentPosition=()=>({x:position.x/data.width*map.clientWidth,y:position.y/data.height*map.clientHeight});window.getCurrentMapPosition=()=>({...position});amaterasu.dataset.facing=facing;render();
 };

@@ -1,0 +1,387 @@
+{
+  "measuredAt": "2026-12-05T09:53:52.768Z",
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "document": {
+      "transferSize": 8906,
+      "encodedBodySize": 8606
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4177/style.css",
+        "initiatorType": "link",
+        "transferSize": 21663,
+        "encodedBodySize": 21363
+      },
+      {
+        "name": "http://127.0.0.1:4177/omikuji_data.js",
+        "initiatorType": "script",
+        "transferSize": 34591,
+        "encodedBodySize": 34291
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/logo.webp",
+        "initiatorType": "img",
+        "transferSize": 4812,
+        "encodedBodySize": 4512
+      },
+      {
+        "name": "https://www.googletagmanager.com/gtag/js?id=G-7NSKGZ7J09",
+        "initiatorType": "script",
+        "transferSize": 0,
+        "encodedBodySize": 0
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii-instagram.webp",
+        "initiatorType": "img",
+        "transferSize": 5690,
+        "encodedBodySize": 5390
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii-youtube.webp",
+        "initiatorType": "img",
+        "transferSize": 4690,
+        "encodedBodySize": 4390
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii-tiktok.webp",
+        "initiatorType": "img",
+        "transferSize": 5864,
+        "encodedBodySize": 5564
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/omikuji.webp",
+        "initiatorType": "img",
+        "transferSize": 9818,
+        "encodedBodySize": 9518
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/gamepad.webp",
+        "initiatorType": "img",
+        "transferSize": 3358,
+        "encodedBodySize": 3058
+      },
+      {
+        "name": "http://127.0.0.1:4177/shrine-home-data.js",
+        "initiatorType": "script",
+        "transferSize": 7579,
+        "encodedBodySize": 7279
+      },
+      {
+        "name": "http://127.0.0.1:4177/pet-companion.js",
+        "initiatorType": "script",
+        "transferSize": 5379,
+        "encodedBodySize": 5079
+      },
+      {
+        "name": "http://127.0.0.1:4177/pet-data.js",
+        "initiatorType": "script",
+        "transferSize": 1243,
+        "encodedBodySize": 943
+      },
+      {
+        "name": "http://127.0.0.1:4177/world-map.js",
+        "initiatorType": "script",
+        "transferSize": 8177,
+        "encodedBodySize": 7877
+      },
+      {
+        "name": "http://127.0.0.1:4177/map-actions.js",
+        "initiatorType": "script",
+        "transferSize": 5937,
+        "encodedBodySize": 5637
+      },
+      {
+        "name": "http://127.0.0.1:4177/omikuji-share.js",
+        "initiatorType": "script",
+        "transferSize": 6854,
+        "encodedBodySize": 6554
+      },
+      {
+        "name": "http://127.0.0.1:4177/interactive-elements.js",
+        "initiatorType": "script",
+        "transferSize": 14290,
+        "encodedBodySize": 13990
+      },
+      {
+        "name": "http://127.0.0.1:4177/amaterasu-movement.js",
+        "initiatorType": "script",
+        "transferSize": 4321,
+        "encodedBodySize": 4021
+      },
+      {
+        "name": "http://127.0.0.1:4177/script.js",
+        "initiatorType": "script",
+        "transferSize": 1778,
+        "encodedBodySize": 1478
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/shrine.webp",
+        "initiatorType": "img",
+        "transferSize": 51164,
+        "encodedBodySize": 50864
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/omikuji-booth.webp",
+        "initiatorType": "img",
+        "transferSize": 20728,
+        "encodedBodySize": 20428
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii.webp",
+        "initiatorType": "img",
+        "transferSize": 8736,
+        "encodedBodySize": 8436
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/kyudo-range.webp",
+        "initiatorType": "img",
+        "transferSize": 23156,
+        "encodedBodySize": 22856
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/sakura-medium.webp",
+        "initiatorType": "img",
+        "transferSize": 16480,
+        "encodedBodySize": 16180
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/stone-lantern.webp",
+        "initiatorType": "img",
+        "transferSize": 4532,
+        "encodedBodySize": 4232
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/sakura-small.webp",
+        "initiatorType": "img",
+        "transferSize": 10466,
+        "encodedBodySize": 10166
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/ground-grass.webp",
+        "initiatorType": "img",
+        "transferSize": 26188,
+        "encodedBodySize": 25888
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/ground-stone.webp",
+        "initiatorType": "img",
+        "transferSize": 18438,
+        "encodedBodySize": 18138
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/ground-gravel.webp",
+        "initiatorType": "img",
+        "transferSize": 11782,
+        "encodedBodySize": 11482
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/amaterasu-front-back.webp",
+        "initiatorType": "css",
+        "transferSize": 54640,
+        "encodedBodySize": 54340
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/logo.webp",
+        "initiatorType": "other",
+        "transferSize": 0,
+        "encodedBodySize": 4512
+      }
+    ]
+  },
+  "mobile": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "document": {
+      "transferSize": 8906,
+      "encodedBodySize": 8606
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4177/style.css",
+        "initiatorType": "link",
+        "transferSize": 21663,
+        "encodedBodySize": 21363
+      },
+      {
+        "name": "http://127.0.0.1:4177/omikuji_data.js",
+        "initiatorType": "script",
+        "transferSize": 34591,
+        "encodedBodySize": 34291
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/logo.webp",
+        "initiatorType": "img",
+        "transferSize": 4812,
+        "encodedBodySize": 4512
+      },
+      {
+        "name": "https://www.googletagmanager.com/gtag/js?id=G-7NSKGZ7J09",
+        "initiatorType": "script",
+        "transferSize": 0,
+        "encodedBodySize": 0
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii-youtube.webp",
+        "initiatorType": "img",
+        "transferSize": 4690,
+        "encodedBodySize": 4390
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii-instagram.webp",
+        "initiatorType": "img",
+        "transferSize": 5690,
+        "encodedBodySize": 5390
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii-tiktok.webp",
+        "initiatorType": "img",
+        "transferSize": 5864,
+        "encodedBodySize": 5564
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/omikuji.webp",
+        "initiatorType": "img",
+        "transferSize": 9818,
+        "encodedBodySize": 9518
+      },
+      {
+        "name": "http://127.0.0.1:4177/pet-data.js",
+        "initiatorType": "script",
+        "transferSize": 1243,
+        "encodedBodySize": 943
+      },
+      {
+        "name": "http://127.0.0.1:4177/shrine-home-data.js",
+        "initiatorType": "script",
+        "transferSize": 7579,
+        "encodedBodySize": 7279
+      },
+      {
+        "name": "http://127.0.0.1:4177/world-map.js",
+        "initiatorType": "script",
+        "transferSize": 8177,
+        "encodedBodySize": 7877
+      },
+      {
+        "name": "http://127.0.0.1:4177/pet-companion.js",
+        "initiatorType": "script",
+        "transferSize": 5379,
+        "encodedBodySize": 5079
+      },
+      {
+        "name": "http://127.0.0.1:4177/map-actions.js",
+        "initiatorType": "script",
+        "transferSize": 5937,
+        "encodedBodySize": 5637
+      },
+      {
+        "name": "http://127.0.0.1:4177/interactive-elements.js",
+        "initiatorType": "script",
+        "transferSize": 14290,
+        "encodedBodySize": 13990
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/gamepad.webp",
+        "initiatorType": "img",
+        "transferSize": 3358,
+        "encodedBodySize": 3058
+      },
+      {
+        "name": "http://127.0.0.1:4177/amaterasu-movement.js",
+        "initiatorType": "script",
+        "transferSize": 4321,
+        "encodedBodySize": 4021
+      },
+      {
+        "name": "http://127.0.0.1:4177/omikuji-share.js",
+        "initiatorType": "script",
+        "transferSize": 6854,
+        "encodedBodySize": 6554
+      },
+      {
+        "name": "http://127.0.0.1:4177/script.js",
+        "initiatorType": "script",
+        "transferSize": 1778,
+        "encodedBodySize": 1478
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/shrine.webp",
+        "initiatorType": "img",
+        "transferSize": 51164,
+        "encodedBodySize": 50864
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/kyudo-range.webp",
+        "initiatorType": "img",
+        "transferSize": 23156,
+        "encodedBodySize": 22856
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/omikuji-booth.webp",
+        "initiatorType": "img",
+        "transferSize": 20728,
+        "encodedBodySize": 20428
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/torii.webp",
+        "initiatorType": "img",
+        "transferSize": 8736,
+        "encodedBodySize": 8436
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/stone-lantern.webp",
+        "initiatorType": "img",
+        "transferSize": 4532,
+        "encodedBodySize": 4232
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/sakura-medium.webp",
+        "initiatorType": "img",
+        "transferSize": 16480,
+        "encodedBodySize": 16180
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/sakura-small.webp",
+        "initiatorType": "img",
+        "transferSize": 10466,
+        "encodedBodySize": 10166
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/ground-gravel.webp",
+        "initiatorType": "img",
+        "transferSize": 11782,
+        "encodedBodySize": 11482
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/ground-grass.webp",
+        "initiatorType": "img",
+        "transferSize": 26188,
+        "encodedBodySize": 25888
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/ground-stone.webp",
+        "initiatorType": "img",
+        "transferSize": 18438,
+        "encodedBodySize": 18138
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/amaterasu-front-back.webp",
+        "initiatorType": "css",
+        "transferSize": 54640,
+        "encodedBodySize": 54340
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/logo.webp",
+        "initiatorType": "other",
+        "transferSize": 0,
+        "encodedBodySize": 4512
+      }
+    ]
+  }
+}

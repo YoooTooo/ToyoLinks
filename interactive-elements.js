@@ -186,6 +186,7 @@ function showResult(grade) {
 
 
     omikujiResultDiv.style.display = 'flex';
+    window.dispatchEvent(new CustomEvent('omikuji-result-view',{detail:{fortuneId:grade,result:resultData}}));
     setTimeout(() => {
         omikujiPaper.classList.add('revealed');
 
@@ -238,6 +239,7 @@ function omikujiAction(boxElement) {
 
             omikujiResultDiv.style.display = 'flex';
             omikujiPaper.classList.add('revealed');
+            window.dispatchEvent(new CustomEvent('omikuji-result-view',{detail:{fortuneId:resultData.omikuji,result:resultData}}));
 
             // ★★★ 修正箇所: 再表示時もフラグを立てる ★★★
             clearTimeout(closeGuardTimer);
@@ -311,70 +313,10 @@ window.restoreOmikujiStateAndPosition = function () {
 
 // メインのセットアップ関数
 window.setupInteractiveElements = function () {
-    const selectableElements = [...links, omikujiBox];
-    selectableElements.forEach(el => {
-        if (!el.querySelector('.loading-indicator')) {
-            el.appendChild(createIndicator());
-        }
-
-        const isOmikuji = el.closest('.omikuji-area');
-        const actionCallback = isOmikuji ? omikujiAction : linkAction;
-
-        // マウスイベント (変更なし)
-        el.addEventListener('mouseenter', (e) => startHover(e, actionCallback));
-        el.addEventListener('mouseleave', (e) => stopHover(e.currentTarget));
-
-        // ★★★ タッチイベントロジック (変更なし) ★★★
-        let touchStartTime = 0;
-        const TOUCH_CLICK_THRESHOLD = 200;
-
-        el.addEventListener('touchstart', (e) => {
-            touchStartTime = Date.now();
-            clearTimeout(hoverTimer);
-            hoverTimer = setTimeout(() => startHover(e, actionCallback), HOVER_LOAD_TIME);
-        }, { passive: true });
-
-        el.addEventListener('touchend', (e) => {
-            clearTimeout(hoverTimer);
-
-            const duration = Date.now() - touchStartTime;
-
-            if (duration < TOUCH_CLICK_THRESHOLD && !window.isSelecting) {
-                // 短時間タップ（クリック）と判断
-                if (isOmikuji) {
-                    omikujiAction(e.currentTarget);
-                } else {
-                    linkAction(e.currentTarget);
-                }
-            }
-
-            // ホバーが発動した場合は停止処理
-            if (window.isSelecting) {
-                stopHover(e.currentTarget);
-            }
-        });
-
-        el.addEventListener('touchcancel', (e) => {
-            clearTimeout(hoverTimer);
-            stopHover(e.currentTarget);
-        });
-
-        // PCのクリックイベント
-        if (!isOmikuji) {
-            el.addEventListener('click', (e) => {
-                e.preventDefault();
-                if (!window.isSelecting) {
-                    linkAction(e.currentTarget);
-                }
-            });
-        } else {
-            el.addEventListener('click', (e) => {
-                if (!window.isSelecting) {
-                    omikujiAction(e.currentTarget);
-                }
-            });
-        }
-    });
+    // The world map uses ordinary click/tap activation. This avoids the old
+    // one-second hover selection conflicting with scrolling and map movement.
+    omikujiBox.addEventListener('click', () => omikujiAction(omikujiBox));
+    checkOmikujiStatus();
 
     // ★★★ 修正箇所: おみくじ結果オーバーレイを閉じるためのイベントリスナー ★★★
     if (omikujiResultDiv) {
@@ -387,6 +329,11 @@ window.setupInteractiveElements = function () {
 
         // 2. おみくじ紙自体がクリック/タップされたら閉じる
         omikujiPaper.addEventListener('click', closeOmikujiResult);
+        const closeButton = omikujiPaper.querySelector('.close-result');
+        if (closeButton) closeButton.addEventListener('click', (event) => {
+            event.stopPropagation();
+            closeOmikujiResult();
+        });
     }
     // ★★★ 修正箇所終了 ★★★
 };

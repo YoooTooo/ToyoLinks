@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+const port=Number(process.env.CHROME_DEBUG_PORT||9224);
+const target=await fetch(`http://127.0.0.1:${port}/json/new?http://127.0.0.1:4177/`,{method:'PUT'}).then(r=>r.json());
+const ws=new WebSocket(target.webSocketDebuggerUrl);let id=0;const waiting=new Map();
+ws.onmessage=event=>{const message=JSON.parse(event.data);if(message.id&&waiting.has(message.id)){waiting.get(message.id)(message);waiting.delete(message.id)}};
+await new Promise(resolve=>ws.onopen=resolve);const call=(method,params={})=>new Promise(resolve=>{const current=++id;waiting.set(current,resolve);ws.send(JSON.stringify({id:current,method,params}))});
+const evaluate=async expression=>(await call('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true})).result.result.value;const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+await call('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wait(2500);await evaluate(`localStorage.removeItem('lastDrawDate');localStorage.removeItem('omikujiResult');location.reload()`);await wait(2500);await evaluate(`document.getElementById('omikuji-box').click()`);await wait(3800);
+const result={};result.ui=await evaluate(`({visible:getComputedStyle(document.getElementById('omikuji-result')).display==='flex',share:Boolean(document.getElementById('omikuji-share')),download:Boolean(document.getElementById('omikuji-download')),fortune:document.getElementById('result-omikuji').textContent})`);result.savedBefore=await evaluate(`localStorage.getItem('omikujiResult')`);
+const dataUrl=await evaluate(`window.generateOmikujiImageBlob().then(blob=>new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.readAsDataURL(blob)}))`);fs.writeFileSync('docs/screenshots/omikuji-share-output.png',Buffer.from(dataUrl.split(',')[1],'base64'));
+await call('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true}).then(shot=>fs.writeFileSync('docs/screenshots/omikuji-share-mobile.png',Buffer.from(shot.result.data,'base64')));
+await evaluate(`document.getElementById('omikuji-share').click()`);await wait(500);result.shareFallback=await evaluate(`({unsupported:!document.getElementById('omikuji-share-fallback').hidden,events:dataLayer.filter(item=>item?.[0]==='event').map(item=>item[1]).filter(name=>name.startsWith('omikuji_share'))})`);
+await evaluate(`document.getElementById('omikuji-download').click()`);await wait(300);result.downloadEvents=await evaluate(`dataLayer.filter(item=>item?.[0]==='event'&&item?.[1].startsWith('omikuji_download')).map(item=>item[1])`);
+result.savedAfter=await evaluate(`localStorage.getItem('omikujiResult')`);result.unchanged=result.savedBefore===result.savedAfter;result.pngBytes=fs.statSync('docs/screenshots/omikuji-share-output.png').size;console.log(JSON.stringify(result,null,2));ws.close();

@@ -1,0 +1,1401 @@
+{
+  "version": 2,
+  "cellSize": 48,
+  "assets": [
+    {
+      "id": "grass_plain",
+      "path": "terrain/grass-plain.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 120,
+        "height": 135
+      },
+      "pixelSize": {
+        "width": 114,
+        "height": 118
+      },
+      "displaySize": {
+        "width": 46,
+        "height": 48
+      },
+      "anchor": {
+        "x": 23,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "grass_daisy",
+      "path": "terrain/grass-daisy.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 120,
+        "height": 135
+      },
+      "pixelSize": {
+        "width": 111,
+        "height": 118
+      },
+      "displaySize": {
+        "width": 45,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "grass_flower",
+      "path": "terrain/grass-flower.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 125,
+        "height": 135
+      },
+      "pixelSize": {
+        "width": 111,
+        "height": 118
+      },
+      "displaySize": {
+        "width": 45,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "grass_rock",
+      "path": "terrain/grass-rock.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 128,
+        "height": 135
+      },
+      "pixelSize": {
+        "width": 111,
+        "height": 118
+      },
+      "displaySize": {
+        "width": 45,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "path_vertical",
+      "path": "terrain/path-vertical.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 120,
+        "height": 130
+      },
+      "pixelSize": {
+        "width": 108,
+        "height": 112
+      },
+      "displaySize": {
+        "width": 46,
+        "height": 48
+      },
+      "anchor": {
+        "x": 23,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "path_horizontal",
+      "path": "terrain/path-horizontal.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 125,
+        "height": 130
+      },
+      "pixelSize": {
+        "width": 107,
+        "height": 112
+      },
+      "displaySize": {
+        "width": 46,
+        "height": 48
+      },
+      "anchor": {
+        "x": 23,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "path_corner",
+      "path": "terrain/path-corner.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 125,
+        "height": 130
+      },
+      "pixelSize": {
+        "width": 109,
+        "height": 112
+      },
+      "displaySize": {
+        "width": 47,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "path_cross",
+      "path": "terrain/path-cross.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 130,
+        "height": 130
+      },
+      "pixelSize": {
+        "width": 108,
+        "height": 112
+      },
+      "displaySize": {
+        "width": 46,
+        "height": 48
+      },
+      "anchor": {
+        "x": 23,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "stone_vertical",
+      "path": "terrain/stone-vertical.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 125,
+        "height": 115
+      },
+      "pixelSize": {
+        "width": 108,
+        "height": 107
+      },
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "stone_horizontal",
+      "path": "terrain/stone-horizontal.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 125,
+        "height": 115
+      },
+      "pixelSize": {
+        "width": 107,
+        "height": 108
+      },
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "water_plain",
+      "path": "terrain/water-plain.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 120,
+        "height": 125
+      },
+      "pixelSize": {
+        "width": 111,
+        "height": 106
+      },
+      "displaySize": {
+        "width": 50,
+        "height": 48
+      },
+      "anchor": {
+        "x": 25,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "water_lily",
+      "path": "terrain/water-lily.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 125,
+        "height": 125
+      },
+      "pixelSize": {
+        "width": 107,
+        "height": 106
+      },
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "shore_left",
+      "path": "terrain/shore-left.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 130,
+        "height": 125
+      },
+      "pixelSize": {
+        "width": 106,
+        "height": 106
+      },
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "shore_curve",
+      "path": "terrain/shore-curve.png",
+      "category": "terrain",
+      "sourceSize": {
+        "width": 135,
+        "height": 125
+      },
+      "pixelSize": {
+        "width": 107,
+        "height": 106
+      },
+      "displaySize": {
+        "width": 48,
+        "height": 48
+      },
+      "anchor": {
+        "x": 24,
+        "y": 48
+      },
+      "collision": null,
+      "layer": 1,
+      "randomizable": false
+    },
+    {
+      "id": "shrine",
+      "path": "buildings/shrine.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 690,
+        "height": 385
+      },
+      "pixelSize": {
+        "width": 664,
+        "height": 379
+      },
+      "displaySize": {
+        "width": 288,
+        "height": 170
+      },
+      "anchor": {
+        "x": 144,
+        "y": 170
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 202,
+        "height": 31
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "school",
+      "path": "buildings/school.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 760,
+        "height": 370
+      },
+      "pixelSize": {
+        "width": 710,
+        "height": 325
+      },
+      "displaySize": {
+        "width": 320,
+        "height": 160
+      },
+      "anchor": {
+        "x": 160,
+        "y": 160
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 224,
+        "height": 29
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "arena",
+      "path": "buildings/arena.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 475,
+        "height": 340
+      },
+      "pixelSize": {
+        "width": 455,
+        "height": 315
+      },
+      "displaySize": {
+        "width": 240,
+        "height": 170
+      },
+      "anchor": {
+        "x": 120,
+        "y": 170
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 168,
+        "height": 31
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "library",
+      "path": "buildings/library.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 485,
+        "height": 340
+      },
+      "pixelSize": {
+        "width": 432,
+        "height": 316
+      },
+      "displaySize": {
+        "width": 235,
+        "height": 165
+      },
+      "anchor": {
+        "x": 118,
+        "y": 165
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 164,
+        "height": 30
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "station",
+      "path": "buildings/station.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 550,
+        "height": 340
+      },
+      "pixelSize": {
+        "width": 502,
+        "height": 278
+      },
+      "displaySize": {
+        "width": 300,
+        "height": 165
+      },
+      "anchor": {
+        "x": 150,
+        "y": 165
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 210,
+        "height": 30
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "shop",
+      "path": "buildings/shop.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 435,
+        "height": 280
+      },
+      "pixelSize": {
+        "width": 418,
+        "height": 237
+      },
+      "displaySize": {
+        "width": 210,
+        "height": 135
+      },
+      "anchor": {
+        "x": 105,
+        "y": 135
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 147,
+        "height": 24
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "house",
+      "path": "buildings/house.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 370,
+        "height": 280
+      },
+      "pixelSize": {
+        "width": 358,
+        "height": 220
+      },
+      "displaySize": {
+        "width": 190,
+        "height": 135
+      },
+      "anchor": {
+        "x": 95,
+        "y": 135
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 133,
+        "height": 24
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "farmhouse",
+      "path": "buildings/farmhouse.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 360,
+        "height": 280
+      },
+      "pixelSize": {
+        "width": 321,
+        "height": 211
+      },
+      "displaySize": {
+        "width": 190,
+        "height": 135
+      },
+      "anchor": {
+        "x": 95,
+        "y": 135
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 133,
+        "height": 24
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "storehouse",
+      "path": "buildings/storehouse.png",
+      "category": "buildings",
+      "sourceSize": {
+        "width": 325,
+        "height": 280
+      },
+      "pixelSize": {
+        "width": 282,
+        "height": 227
+      },
+      "displaySize": {
+        "width": 165,
+        "height": 130
+      },
+      "anchor": {
+        "x": 82,
+        "y": 130
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 115,
+        "height": 23
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "sakura_large",
+      "path": "nature/sakura-large.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 385,
+        "height": 345
+      },
+      "pixelSize": {
+        "width": 371,
+        "height": 340
+      },
+      "displaySize": {
+        "width": 52,
+        "height": 48
+      },
+      "anchor": {
+        "x": 26,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 36,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "sakura_medium",
+      "path": "nature/sakura-medium.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 290,
+        "height": 315
+      },
+      "pixelSize": {
+        "width": 267,
+        "height": 285
+      },
+      "displaySize": {
+        "width": 45,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 31,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "sakura_small",
+      "path": "nature/sakura-small.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 195,
+        "height": 270
+      },
+      "pixelSize": {
+        "width": 186,
+        "height": 202
+      },
+      "displaySize": {
+        "width": 44,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 31,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "tree_large",
+      "path": "nature/tree-large.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 315,
+        "height": 350
+      },
+      "pixelSize": {
+        "width": 301,
+        "height": 315
+      },
+      "displaySize": {
+        "width": 46,
+        "height": 48
+      },
+      "anchor": {
+        "x": 23,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 32,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "tree_medium",
+      "path": "nature/tree-medium.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 225,
+        "height": 295
+      },
+      "pixelSize": {
+        "width": 211,
+        "height": 256
+      },
+      "displaySize": {
+        "width": 40,
+        "height": 48
+      },
+      "anchor": {
+        "x": 20,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 28,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "tree_small",
+      "path": "nature/tree-small.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 180,
+        "height": 190
+      },
+      "pixelSize": {
+        "width": 130,
+        "height": 144
+      },
+      "displaySize": {
+        "width": 43,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 30,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "pine",
+      "path": "nature/pine.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 190,
+        "height": 245
+      },
+      "pixelSize": {
+        "width": 173,
+        "height": 234
+      },
+      "displaySize": {
+        "width": 35,
+        "height": 48
+      },
+      "anchor": {
+        "x": 18,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 24,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "hydrangea",
+      "path": "nature/hydrangea.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 190,
+        "height": 170
+      },
+      "pixelSize": {
+        "width": 166,
+        "height": 123
+      },
+      "displaySize": {
+        "width": 65,
+        "height": 48
+      },
+      "anchor": {
+        "x": 32,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 46,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "flower_pink",
+      "path": "nature/flower-pink.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 165,
+        "height": 150
+      },
+      "pixelSize": {
+        "width": 125,
+        "height": 115
+      },
+      "displaySize": {
+        "width": 52,
+        "height": 48
+      },
+      "anchor": {
+        "x": 26,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 36,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "flower_white",
+      "path": "nature/flower-white.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 150,
+        "height": 150
+      },
+      "pixelSize": {
+        "width": 103,
+        "height": 98
+      },
+      "displaySize": {
+        "width": 50,
+        "height": 48
+      },
+      "anchor": {
+        "x": 25,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 35,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "rock_large",
+      "path": "nature/rock-large.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 160,
+        "height": 124
+      },
+      "pixelSize": {
+        "width": 129,
+        "height": 91
+      },
+      "displaySize": {
+        "width": 68,
+        "height": 48
+      },
+      "anchor": {
+        "x": 34,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 48,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "rock_small",
+      "path": "nature/rock-small.png",
+      "category": "nature",
+      "sourceSize": {
+        "width": 110,
+        "height": 104
+      },
+      "pixelSize": {
+        "width": 57,
+        "height": 44
+      },
+      "displaySize": {
+        "width": 62,
+        "height": 48
+      },
+      "anchor": {
+        "x": 31,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 43,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "stone_lantern",
+      "path": "objects/stone-lantern.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 150,
+        "height": 210
+      },
+      "pixelSize": {
+        "width": 109,
+        "height": 199
+      },
+      "displaySize": {
+        "width": 26,
+        "height": 48
+      },
+      "anchor": {
+        "x": 13,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 18,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "red_lantern",
+      "path": "objects/red-lantern.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 125,
+        "height": 205
+      },
+      "pixelSize": {
+        "width": 104,
+        "height": 177
+      },
+      "displaySize": {
+        "width": 28,
+        "height": 48
+      },
+      "anchor": {
+        "x": 14,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 20,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "signboard",
+      "path": "objects/signboard.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 185,
+        "height": 170
+      },
+      "pixelSize": {
+        "width": 152,
+        "height": 139
+      },
+      "displaySize": {
+        "width": 52,
+        "height": 48
+      },
+      "anchor": {
+        "x": 26,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 36,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "direction_sign",
+      "path": "objects/direction-sign.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 155,
+        "height": 175
+      },
+      "pixelSize": {
+        "width": 119,
+        "height": 151
+      },
+      "displaySize": {
+        "width": 38,
+        "height": 48
+      },
+      "anchor": {
+        "x": 19,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 27,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "banner",
+      "path": "objects/banner.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 290,
+        "height": 195
+      },
+      "pixelSize": {
+        "width": 276,
+        "height": 169
+      },
+      "displaySize": {
+        "width": 78,
+        "height": 48
+      },
+      "anchor": {
+        "x": 39,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 55,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "bridge",
+      "path": "objects/bridge.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 255,
+        "height": 125
+      },
+      "pixelSize": {
+        "width": 211,
+        "height": 113
+      },
+      "displaySize": {
+        "width": 90,
+        "height": 48
+      },
+      "anchor": {
+        "x": 45,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 63,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "bamboo_fence",
+      "path": "objects/bamboo-fence.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 375,
+        "height": 135
+      },
+      "pixelSize": {
+        "width": 354,
+        "height": 106
+      },
+      "displaySize": {
+        "width": 160,
+        "height": 48
+      },
+      "anchor": {
+        "x": 80,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 112,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "red_fence",
+      "path": "objects/red-fence.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 190,
+        "height": 120
+      },
+      "pixelSize": {
+        "width": 175,
+        "height": 91
+      },
+      "displaySize": {
+        "width": 92,
+        "height": 48
+      },
+      "anchor": {
+        "x": 46,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 64,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "bench",
+      "path": "objects/bench.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 150,
+        "height": 120
+      },
+      "pixelSize": {
+        "width": 132,
+        "height": 88
+      },
+      "displaySize": {
+        "width": 72,
+        "height": 48
+      },
+      "anchor": {
+        "x": 36,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 50,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "flower_box",
+      "path": "objects/flower-box.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 165,
+        "height": 135
+      },
+      "pixelSize": {
+        "width": 129,
+        "height": 88
+      },
+      "displaySize": {
+        "width": 70,
+        "height": 48
+      },
+      "anchor": {
+        "x": 35,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 49,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "rock_group",
+      "path": "objects/rock-group.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 155,
+        "height": 125
+      },
+      "pixelSize": {
+        "width": 138,
+        "height": 100
+      },
+      "displaySize": {
+        "width": 66,
+        "height": 48
+      },
+      "anchor": {
+        "x": 33,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 46,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "water_basin",
+      "path": "objects/water-basin.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 235,
+        "height": 150
+      },
+      "pixelSize": {
+        "width": 189,
+        "height": 128
+      },
+      "displaySize": {
+        "width": 71,
+        "height": 48
+      },
+      "anchor": {
+        "x": 36,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 50,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "bamboo",
+      "path": "objects/bamboo.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 140,
+        "height": 174
+      },
+      "pixelSize": {
+        "width": 118,
+        "height": 132
+      },
+      "displaySize": {
+        "width": 43,
+        "height": 48
+      },
+      "anchor": {
+        "x": 22,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 30,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "petals",
+      "path": "objects/petals.png",
+      "category": "objects",
+      "sourceSize": {
+        "width": 160,
+        "height": 159
+      },
+      "pixelSize": {
+        "width": 160,
+        "height": 84
+      },
+      "displaySize": {
+        "width": 91,
+        "height": 48
+      },
+      "anchor": {
+        "x": 46,
+        "y": 48
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 64,
+        "height": 12
+      },
+      "layer": 4,
+      "randomizable": true
+    },
+    {
+      "id": "shrine_omikuji_booth",
+      "path": "runtime/home/omikuji-booth.webp",
+      "category": "buildings",
+      "sourceSize": {"width": 1254, "height": 1254},
+      "pixelSize": {"width": 300, "height": 295},
+      "displaySize": {"width": 205, "height": 202},
+      "anchor": {"x": 103, "y": 202},
+      "collision": {"type": "rect", "width": 170, "height": 72},
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "shrine_kyudo_range",
+      "path": "runtime/home/kyudo-range.webp",
+      "category": "buildings",
+      "sourceSize": {"width": 1536, "height": 1024},
+      "pixelSize": {"width": 330, "height": 218},
+      "displaySize": {"width": 190, "height": 126},
+      "anchor": {"x": 95, "y": 126},
+      "collision": {"type": "rect", "width": 170, "height": 48},
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "shrine_kyudo_target",
+      "path": "runtime/home/kyudo-target.webp",
+      "category": "objects",
+      "sourceSize": {"width": 1536, "height": 1024},
+      "pixelSize": {"width": 170, "height": 134},
+      "displaySize": {"width": 70, "height": 55},
+      "anchor": {"x": 35, "y": 55},
+      "collision": null,
+      "layer": 4,
+      "randomizable": false
+    },
+    {
+      "id": "amaterasu_front_back_walk",
+      "path": "runtime/home/amaterasu-front-back.webp",
+      "category": "characters",
+      "sourceSize": {"width": 1774, "height": 887},
+      "pixelSize": {"width": 1024, "height": 512},
+      "displaySize": {"width": 64, "height": 64},
+      "anchor": {"x": 32, "y": 60},
+      "collision": {"type": "ellipse", "width": 30, "height": 14},
+      "layer": 4,
+      "randomizable": false,
+      "frames": 8,
+      "layout": {"columns": 4, "rows": 2, "rowOrder": ["down", "up"]}
+    },
+    {
+      "id": "amaterasu_normal",
+      "path": "characters/amaterasu-strip.png",
+      "category": "characters",
+      "sourceSize": {
+        "width": 3584,
+        "height": 256
+      },
+      "pixelSize": {
+        "width": 256,
+        "height": 256
+      },
+      "displaySize": {
+        "width": 64,
+        "height": 64
+      },
+      "anchor": {
+        "x": 32,
+        "y": 60
+      },
+      "collision": {
+        "type": "ellipse",
+        "width": 30,
+        "height": 14
+      },
+      "layer": 4,
+      "randomizable": false,
+      "frames": 14
+    }
+  ]
+}

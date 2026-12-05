@@ -2,7 +2,7 @@
   let navigationPending=false;
   function walkTo(key){const point=(window.getActiveMapData?.()||window.ACTIVE_MAP_DATA)?.interactionPoints?.[key];return point?window.moveAmaterasuToMapPoint?.(point.x,point.y)||Promise.resolve():Promise.resolve()}
   const destinations={
-    instagram:{url:'https://www.instagram.com/japanese_otaku_teacher_toyo/',external:true,event:'social_click',params:{platform:'instagram'}},
+    instagram:{url:'https://www.instagram.com/kami_x_nihongo/',external:true,event:'social_click',params:{platform:'instagram'}},
     youtube:{url:'https://www.youtube.com/@kamixnihongo',external:true,event:'social_click',params:{platform:'youtube'}},
     tiktok:{url:'https://www.tiktok.com/@kami.nihongo',external:true,event:'social_click',params:{platform:'tiktok'}},
     games:{event:'game_list_open',action:function(){openModal(document.getElementById('game-select-modal'),'.game-modal-option.is-live');walkTo('games')}},world:{event:'world_enter',action:async function(){if(navigationPending)return;navigationPending=true;await walkTo('world');window.location.href='world.html'}},home:{url:'/',event:'home_open'},

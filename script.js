@@ -1,4 +1,4 @@
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   window.amaterasu=document.getElementById('amaterasu-char');
   window.container=document.getElementById('world-map');
   window.links=[];
@@ -9,12 +9,15 @@ document.addEventListener('DOMContentLoaded', () => {
   window.omikujiMessage=document.getElementById('omikuji-message');
   window.omikujiResetMessage=document.getElementById('omikuji-reset-message');
   window.amaterasuWidth=58;window.amaterasuHeight=87;window.moveDuration=400;window.fadeDuration=300;window.INITIAL_BOTTOM_OFFSET=0;window.HOVER_LOAD_TIME=1000;
-  initWorldMap();
+  window.mapReady=initWorldMap();
+  await window.mapReady;
+  if(window.ACTIVE_MAP_DATA?.id==='exploration'&&typeof window.gtag==='function')window.gtag('event','world_map_view',{map_id:window.ACTIVE_MAP_DATA.id,page_path:location.pathname});
   setupAmaterasuMovement();
   window.setupPetCompanion?.();
+  window.setupWorldCamera?.();
   setupInteractiveElements();
   const toggle=document.querySelector('.menu-toggle'),sidebar=document.querySelector('.sidebar');
-  toggle.addEventListener('click',()=>{const open=sidebar.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('.sr-only').textContent=open?'メニューを閉じる':'メニューを開く';});
+  toggle?.addEventListener('click',()=>{const open=sidebar.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(open));toggle.querySelector('.sr-only').textContent=window.I18N?.t(open?'close':'open')||(open?'メニューを閉じる':'メニューを開く');});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){sidebar.classList.remove('is-open');toggle.setAttribute('aria-expanded','false');}});
   document.querySelectorAll('.sidebar a').forEach(a=>a.addEventListener('click',()=>sidebar.classList.remove('is-open')));
 });

@@ -1,34 +1,59 @@
 window.ACTIVE_MAP_DATA = {
-  id: 'exploration', theme: 'exploration',
-  version: 2, width: 1536, height: 1152, cellSize: 48,
-  spawn: { x: 760, y: 930 },
+  id: 'exploration', theme: 'exploration-v5', version: 7,
+  width: 1448, height: 1086, cellSize: 32,
+  backgroundAsset: 'runtime/world-v5/world-map.webp',
+  spawn: { x: 730, y: 425 },
+  characterAsset: 'runtime/world-v4/amaterasu.webp',
+  characterDirectionalAsset: 'runtime/world-v4/amaterasu-front-back.webp',
+  characterFrames: 5,
+  camera: { mobile: true, mobileScale: 0.68 },
   facilities: [
-    {id:'shrine',label:'神社',en:'Return to Shrine Home',asset:'buildings/shrine.png',x:765,y:245,w:288,h:170,status:'published',destinationKey:'home'},
-    {id:'school',label:'星ヶ峰学園',en:'Japanese School',asset:'buildings/school.png',x:455,y:505,w:320,h:160,status:'soon'},
-    {id:'forest',label:'修練の森',en:'Training Forest',asset:'nature/tree-large.png',x:220,y:380,w:175,h:190,status:'soon'},
-    {id:'arena',label:'競技場',en:'Battle Arena',asset:'buildings/arena.png',x:1090,y:535,w:240,h:170,status:'soon'},
-    {id:'library',label:'図書館',en:'Library',asset:'buildings/library.png',x:760,y:780,w:235,h:165,status:'soon'},
-    {id:'station',label:'桜宮駅',en:'Station',asset:'buildings/station.png',x:1160,y:870,w:300,h:165,status:'soon'},
+    { id: 'shrine', label: '神社', en: 'Shrine · Return Home', x: 730, y: 235, w: 180, h: 135, labelPoint: { x: 730, y: 365 }, status: 'published', destinationKey: 'home', priority: true },
+    { id: 'school', label: '星ヶ峰学園', en: 'School', x: 250, y: 155, w: 175, h: 125, labelPoint: { x: 250, y: 265 }, status: 'soon' },
+    { id: 'forest', label: '修練の森', en: 'Training Forest', x: 900, y: 115, w: 240, h: 90, labelPoint: { x: 900, y: 115 }, status: 'soon' },
+    { id: 'beach', label: '海岸', en: 'Beach', x: 1190, y: 390, w: 170, h: 145, labelPoint: { x: 1190, y: 410 }, status: 'soon' },
+    { id: 'shopping', label: '桜宮商店街', en: 'Shopping Street', x: 285, y: 705, w: 190, h: 135, labelPoint: { x: 285, y: 525 }, status: 'soon' },
+    { id: 'park', label: '公園', en: 'Park', x: 610, y: 790, w: 170, h: 145, labelPoint: { x: 610, y: 850 }, status: 'soon' },
+    { id: 'game-center', label: 'ゲームセンター', en: 'Game Center', x: 950, y: 715, w: 175, h: 170, labelPoint: { x: 950, y: 800 }, status: 'soon' },
+    { id: 'station', label: '桜宮駅', en: 'Station', x: 1215, y: 750, w: 210, h: 130, labelPoint: { x: 1215, y: 835 }, status: 'soon' }
   ],
-  scenery: [
-    {asset:'buildings/shop.png',x:235,y:790,w:210,h:135},{asset:'buildings/house.png',x:360,y:970,w:190,h:135},
-    {asset:'buildings/farmhouse.png',x:1010,y:1010,w:190,h:135},{asset:'buildings/storehouse.png',x:1350,y:1040,w:165,h:130},
-    {asset:'nature/sakura-medium.png',x:280,y:270,w:120,h:135},{asset:'nature/sakura-small.png',x:480,y:245,w:85,h:100},
-    {asset:'nature/tree-medium.png',x:120,y:500,w:110,h:125},{asset:'nature/tree-large.png',x:1400,y:310,w:135,h:150},
-    {asset:'nature/pine.png',x:140,y:880,w:95,h:120},{asset:'nature/tree-small.png',x:1370,y:720,w:75,h:85},
-    {asset:'objects/bridge.png',x:900,y:685,w:145,h:78,fixed:true},{asset:'objects/direction-sign.png',x:705,y:625,w:55,h:70,fixed:true},
-    {asset:'objects/stone-lantern.png',x:650,y:365,w:45,h:65},{asset:'objects/stone-lantern.png',x:875,y:365,w:45,h:65},
-    {asset:'objects/banner.png',x:560,y:570,w:70,h:72},{asset:'objects/bench.png',x:600,y:850,w:72,h:48},
-    {asset:'objects/water-basin.png',x:940,y:390,w:85,h:60},{asset:'objects/bamboo.png',x:1490,y:600,w:55,h:80},
+  items: [
+    { id: 'sakura', asset: 'runtime/world-v5/item-marker.webp', x: 445, y: 615, w: 42, kanji: '桜', kana: 'さくら', romaji: 'sakura', meaning: 'cherry blossom' },
+    { id: 'kawa', asset: 'runtime/world-v5/item-marker.webp', x: 670, y: 875, w: 42, kanji: '川', kana: 'かわ', romaji: 'kawa', meaning: 'river' },
+    { id: 'eki', asset: 'runtime/world-v5/item-marker.webp', x: 1090, y: 910, w: 42, kanji: '駅', kana: 'えき', romaji: 'eki', meaning: 'station' }
   ],
-  decorationSlots: [
-    {id:'northwest',x:95,y:220,pool:['nature/flower-pink.png','nature/flower-white.png','nature/hydrangea.png']},
-    {id:'school-garden',x:300,y:600,pool:['objects/flower-box.png','nature/hydrangea.png']},
-    {id:'south-field',x:680,y:1040,pool:['nature/flower-pink.png','nature/flower-white.png','nature/rock-small.png']},
-    {id:'east-field',x:1290,y:700,pool:['nature/rock-large.png','objects/rock-group.png','nature/hydrangea.png']}
-  ],
-  collisionRects: [
-    {x:621,y:160,w:288,h:150},{x:295,y:400,w:320,h:145},{x:970,y:430,w:240,h:150},
-    {x:643,y:675,w:235,h:145},{x:1010,y:770,w:300,h:145},{x:880,y:0,w:175,h:650},{x:880,y:760,w:175,h:392}
-  ]
+  interactionPoints: { home: { x: 730, y: 350 } },
+  walkableMap: {
+    bounds: { x: 18, y: 18, w: 1412, h: 1050 },
+    passages: [{ x: 675, y: 475, w: 110, h: 145 }],
+    blocked: [
+      { x: 0, y: 485, w: 675, h: 88 },
+      { x: 785, y: 470, w: 663, h: 100 },
+      { type: 'polygon', points: [[1160,0],[1448,0],[1448,485],[1335,485],[1290,445],[1255,390],[1190,330],[1125,250]] },
+      { type: 'polygon', points: [[350,0],[1135,0],[1110,75],[1010,100],[900,120],[760,105],[620,125],[500,105],[400,145]] },
+      { x: 135, y: 85, w: 235, h: 165 },
+      { x: 615, y: 145, w: 245, h: 175 },
+      { x: 1035, y: 300, w: 130, h: 145 },
+      { x: 0, y: 280, w: 135, h: 205 },
+      { x: 155, y: 290, w: 130, h: 95 },
+      { x: 305, y: 285, w: 135, h: 105 },
+      { x: 25, y: 385, w: 120, h: 100 },
+      { x: 170, y: 400, w: 115, h: 85 },
+      { x: 320, y: 395, w: 125, h: 90 },
+      { type: 'polygon', points: [[440,105],[590,100],[610,170],[555,255],[500,300],[445,250]] },
+      { type: 'polygon', points: [[865,100],[1065,85],[1115,180],[1065,255],[985,290],[900,240]] },
+      { x: 0, y: 625, w: 210, h: 260 },
+      { x: 340, y: 625, w: 160, h: 240 },
+      { x: 155, y: 610, w: 205, h: 160 },
+      { x: 500, y: 695, w: 65, h: 60 },
+      { x: 620, y: 690, w: 105, h: 70 },
+      { type: 'circle', x: 600, y: 790, radius: 52 },
+      { x: 510, y: 660, w: 170, h: 55 },
+      { x: 795, y: 510, w: 250, h: 270 },
+      { x: 1050, y: 520, w: 398, h: 95 },
+      { x: 1060, y: 625, w: 350, h: 180 },
+      { x: 920, y: 920, w: 155, h: 166 },
+      { x: 1160, y: 900, w: 288, h: 186 }
+    ]
+  }
 };

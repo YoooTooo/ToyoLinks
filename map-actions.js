@@ -11,13 +11,14 @@
     discoverOmamori:{event:'object_interact',params:{object_id:'omamori'},action:function(){showNotice('お守り（おまもり）','Lucky charm','A charm for protection and good fortune.') }},
     discoverTarget:{event:'object_interact',params:{object_id:'kyudo_target'},action:function(){showNotice('的（まと）','Target','A target used in Japanese archery.') }},
     openOmikujiModal:{event:'omikuji_open',action:function(){const modal=document.getElementById('shrine-omikuji-modal');if(!modal)return;modal.style.display='flex';modal.setAttribute('aria-hidden','false');walkTo('omikuji');setTimeout(()=>document.getElementById('map-omikuji-trigger')?.focus(),80)}},
-    omikuji:{event:'omikuji_open',action:function(){document.getElementById('omikuji-box')?.click()}}};
+    omikuji:{event:'omikuji_open',action:function(){document.getElementById('omikuji-box')?.click()}},
+    comingSoon:{event:'facility_soon_click',action:function(context){showNotice(context.facility_name||window.I18N?.t('coming')||'準備中',context.facility_name_en||'Coming Soon',window.I18N?.t('soon')||'Coming Soon · この場所は今後の日本語エピソードで開きます。')}}};
   function track(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,params)}
   function openModal(modal,focusSelector){if(!modal)return;modal.style.display='flex';modal.setAttribute('aria-hidden','false');setTimeout(()=>modal.querySelector(focusSelector)?.focus(),80)}
   let noticeTimer;
   function showNotice(japanese,english,description){let notice=document.getElementById('map-vocabulary-notice');if(!notice){notice=document.createElement('div');notice.id='map-vocabulary-notice';notice.className='map-vocabulary-notice';notice.setAttribute('role','status');document.body.appendChild(notice)}notice.innerHTML=`<strong>${japanese}</strong><span>${english}</span><small>${description}</small>`;notice.classList.add('is-visible');clearTimeout(noticeTimer);noticeTimer=setTimeout(()=>notice.classList.remove('is-visible'),3200)}
   window.MAP_DESTINATIONS=destinations;
-  window.activateMapDestination=function(key,source='map'){const item=destinations[key];if(!item)return false;track(item.event,{...item.params,source,entry_point:source,map_id:window.ACTIVE_MAP_DATA?.id});if(key==='world'){const pet=window.getActivePet?.();if(pet)track('pet_world_enter',{pet_id:pet.id,rarity:pet.rarity,map_id:window.ACTIVE_MAP_DATA?.id})}if(item.action){item.action();return true}if(item.external)window.open(item.url,'_blank','noopener,noreferrer');else window.location.href=item.url;return true};
+  window.activateMapDestination=function(key,source='map',context={}){const item=destinations[key];if(!item)return false;track(item.event,{...item.params,...context,source,entry_point:source,map_id:window.ACTIVE_MAP_DATA?.id});if(key==='world'){const pet=window.getActivePet?.();if(pet)track('pet_world_enter',{pet_id:pet.id,rarity:pet.rarity,map_id:window.ACTIVE_MAP_DATA?.id})}if(item.action){item.action(context);return true}if(item.external)window.open(item.url,'_blank','noopener,noreferrer');else window.location.href=item.url;return true};
   const modal=document.getElementById('shrine-omikuji-modal');
   const gameModal=document.getElementById('game-select-modal');
   function closeShrineModal(){if(!modal)return;modal.style.display='none';modal.setAttribute('aria-hidden','true')}

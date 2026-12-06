@@ -1,0 +1,225 @@
+{
+  "measuredAt": "2026-12-06T01:18:12.365Z",
+  "desktop": {
+    "viewport": {
+      "width": 1440,
+      "height": 1050
+    },
+    "map": {
+      "width": 1150,
+      "height": 860,
+      "transform": "translate3d(0px, 0px, 0px)"
+    },
+    "background": {
+      "src": "http://127.0.0.1:4177/assets/world-map/runtime/world-v5/world-map.webp",
+      "naturalWidth": 1448,
+      "naturalHeight": 1086
+    },
+    "spawn": {
+      "x": 730,
+      "y": 425
+    },
+    "pet": true,
+    "failedImages": [],
+    "character": {
+      "facing": "down",
+      "sprite": "url(\"http://127.0.0.1:4177/assets/world-map/runtime/world-v4/amaterasu-front-back.webp\")"
+    },
+    "document": {
+      "transferSize": 6572,
+      "encodedBodySize": 6272
+    },
+    "resources": [
+      {
+        "name": "http://127.0.0.1:4177/style.css",
+        "initiatorType": "link",
+        "transferSize": 24917,
+        "encodedBodySize": 24617
+      },
+      {
+        "name": "https://www.googletagmanager.com/gtag/js?id=G-7NSKGZ7J09",
+        "initiatorType": "script",
+        "transferSize": 0,
+        "encodedBodySize": 0
+      },
+      {
+        "name": "http://127.0.0.1:4177/omikuji_data.js",
+        "initiatorType": "script",
+        "transferSize": 34591,
+        "encodedBodySize": 34291
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/logo.webp",
+        "initiatorType": "img",
+        "transferSize": 4812,
+        "encodedBodySize": 4512
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/omikuji.webp",
+        "initiatorType": "img",
+        "transferSize": 9818,
+        "encodedBodySize": 9518
+      },
+      {
+        "name": "http://127.0.0.1:4177/exploration-map-data.js",
+        "initiatorType": "script",
+        "transferSize": 4014,
+        "encodedBodySize": 3714
+      },
+      {
+        "name": "http://127.0.0.1:4177/pet-data.js",
+        "initiatorType": "script",
+        "transferSize": 1243,
+        "encodedBodySize": 943
+      },
+      {
+        "name": "http://127.0.0.1:4177/pet-companion.js",
+        "initiatorType": "script",
+        "transferSize": 5379,
+        "encodedBodySize": 5079
+      },
+      {
+        "name": "http://127.0.0.1:4177/map-actions.js",
+        "initiatorType": "script",
+        "transferSize": 6196,
+        "encodedBodySize": 5896
+      },
+      {
+        "name": "http://127.0.0.1:4177/world-items.js",
+        "initiatorType": "script",
+        "transferSize": 2299,
+        "encodedBodySize": 1999
+      },
+      {
+        "name": "http://127.0.0.1:4177/interactive-elements.js",
+        "initiatorType": "script",
+        "transferSize": 14290,
+        "encodedBodySize": 13990
+      },
+      {
+        "name": "http://127.0.0.1:4177/world-map.js",
+        "initiatorType": "script",
+        "transferSize": 16829,
+        "encodedBodySize": 16529
+      },
+      {
+        "name": "http://127.0.0.1:4177/omikuji-share.js",
+        "initiatorType": "script",
+        "transferSize": 6854,
+        "encodedBodySize": 6554
+      },
+      {
+        "name": "http://127.0.0.1:4177/amaterasu-movement.js",
+        "initiatorType": "script",
+        "transferSize": 5387,
+        "encodedBodySize": 5087
+      },
+      {
+        "name": "http://127.0.0.1:4177/script.js",
+        "initiatorType": "script",
+        "transferSize": 2039,
+        "encodedBodySize": 1739
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/world-v5/item-marker.webp",
+        "initiatorType": "img",
+        "transferSize": 6832,
+        "encodedBodySize": 6532
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/world-v5/world-map.webp",
+        "initiatorType": "img",
+        "transferSize": 462478,
+        "encodedBodySize": 462178
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/world-v4/amaterasu.webp",
+        "initiatorType": "css",
+        "transferSize": 6260,
+        "encodedBodySize": 5960
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/world-v4/amaterasu-front-back.webp",
+        "initiatorType": "css",
+        "transferSize": 9222,
+        "encodedBodySize": 8922
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/pets/fox.webp",
+        "initiatorType": "css",
+        "transferSize": 7558,
+        "encodedBodySize": 7258
+      },
+      {
+        "name": "https://www.google-analytics.com/g/collect?v=2&tid=G-7NSKGZ7J09&gtm=45je6c21v9234055644za208zd9234055644xf1&_p=1796519859144&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AAAAAAQ&cid=154827146.1796519532&frm=0&ngs=1&pscdl=noapi&rcb=9&sr=800x600&uaa=arm&uab=64&uafvl=Chromium%3B158.0.8127.108%7CNot.A%252FBrand%3B24.0.0.0%7CGoogle%2520Chrome%3B158.0.8127.108&uam=&uamb=0&uap=macOS&uapv=27.2.1&uaw=0&ul=ja&_s=1&tag_exp=115616986~115938465~115938469~120213116~120385423~124324574~124324582&sid=1796519531&sct=1&seg=1&dl=http%3A%2F%2F127.0.0.1%2Fworld.html&dt=Explore%20Sakuramiya%20%7C%20Kami%20%C3%97%20Nihongo&en=page_view&_ee=1&tfd=55",
+        "initiatorType": "fetch",
+        "transferSize": 0,
+        "encodedBodySize": 0
+      },
+      {
+        "name": "http://127.0.0.1:4177/assets/world-map/runtime/home/logo.webp",
+        "initiatorType": "other",
+        "transferSize": 0,
+        "encodedBodySize": 4512
+      }
+    ]
+  },
+  "comingSoon": {
+    "visible": true,
+    "text": "星ヶ峰学園SchoolComing Soon · この場所は今後の日本語エピソードで開きます。"
+  },
+  "itemCollection": {
+    "before": true,
+    "modal": true,
+    "kanji": "桜",
+    "stored": "[\"sakura\"]"
+  },
+  "mobileInitial": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "map": {
+      "width": 985,
+      "height": 738,
+      "transform": "translate3d(-302px, 0px, 0px)"
+    },
+    "position": {
+      "x": 730,
+      "y": 425
+    },
+    "pet": true,
+    "shrineVisible": true
+  },
+  "directionChecks": {
+    "up": "up",
+    "right": "right"
+  },
+  "bridgePosition": {
+    "x": 730,
+    "y": 620
+  },
+  "blockedAtRiver": {
+    "x": 450,
+    "y": 580
+  },
+  "mobileCity": {
+    "position": {
+      "x": 1080,
+      "y": 880
+    },
+    "camera": "translate3d(-540px, 0px, 0px)",
+    "petRect": {
+      "x": 157.65625,
+      "y": 659.3869018554688,
+      "width": 32,
+      "height": 32
+    },
+    "characterRect": {
+      "x": 178.1328125,
+      "y": 658.5050048828125,
+      "width": 32.484375,
+      "height": 32.484375
+    }
+  }
+}

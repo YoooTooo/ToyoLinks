@@ -35,7 +35,7 @@ window.ACTIVE_MAP_DATA={
     {id:'straight-approach',category:'main_path',shape:'rect',x:430,y:210,w:100,h:480},
     {id:'world-threshold',category:'world_exit_path',shape:'rect',x:385,y:620,w:190,h:70}
   ],
-  walkableMap:{bounds:{x:48,y:245,w:864,h:445},blocked:[{x:325,y:70,w:310,h:135},{x:65,y:270,w:220,h:160},{x:680,y:260,w:230,h:160},{x:675,y:440,w:230,h:145}]},
+  walkableMap:{bounds:{x:48,y:245,w:864,h:445},blocked:[{x:325,y:70,w:310,h:135},{x:65,y:270,w:220,h:160},{x:680,y:260,w:230,h:160}]},
   zoneMap:[
     {id:'precinct',category:'shrine_precinct',shape:'rect',x:48,y:48,w:864,h:642},
     {id:'plaza',category:'main_path',shape:'rect',x:280,y:300,w:400,h:260},

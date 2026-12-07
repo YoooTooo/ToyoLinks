@@ -117,13 +117,20 @@
   function configureMapSize(){const d=data(),map=document.getElementById('map-world'),viewport=document.getElementById('world-map'),mobile=matchMedia('(max-width:768px)').matches&&d.camera?.mobile;if(!map||!viewport)return;if(mobile){const scale=d.camera.mobileScale||.68;map.style.width=`${d.width*scale}px`;map.style.height=`${d.height*scale}px`;map.style.inset='auto';viewport.style.aspectRatio='auto'}else{map.style.width='100%';map.style.height='100%';map.style.inset='0';map.style.transform='translate3d(0,0,0)';viewport.style.aspectRatio=`${d.width}/${d.height}`}map.style.aspectRatio=`${d.width}/${d.height}`}
   window.setupWorldCamera=function(){
     const d=data(),map=document.getElementById('map-world'),viewport=document.getElementById('world-map');if(!map||!viewport||!d.camera?.mobile)return;
-    let frame=0;
+    let frame=0,offset={x:0,y:0},drag=null,manual=false,suppressClickUntil=0;
+    const isMobile=()=>matchMedia('(max-width:768px)').matches;
+    function applyOffset(x,y){const minX=Math.min(0,viewport.clientWidth-map.offsetWidth),minY=Math.min(0,viewport.clientHeight-map.offsetHeight);offset={x:Math.max(minX,Math.min(0,x)),y:Math.max(minY,Math.min(0,y))};map.style.transform=`translate3d(${Math.round(offset.x)}px,${Math.round(offset.y)}px,0)`}
     function update(point=window.getCurrentMapPosition?.()||d.spawn){
-      if(!matchMedia('(max-width:768px)').matches){map.style.transform='translate3d(0,0,0)';return}
-      cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const scale=map.offsetWidth/d.width,maxX=Math.min(0,viewport.clientWidth-map.offsetWidth),maxY=Math.min(0,viewport.clientHeight-map.offsetHeight),x=Math.max(maxX,Math.min(0,viewport.clientWidth/2-point.x*scale)),y=Math.max(maxY,Math.min(0,viewport.clientHeight*.56-point.y*scale));map.style.transform=`translate3d(${Math.round(x)}px,${Math.round(y)}px,0)`});
+      if(!isMobile()){offset={x:0,y:0};map.style.transform='translate3d(0,0,0)';return}
+      cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{const scale=map.offsetWidth/d.width;applyOffset(viewport.clientWidth/2-point.x*scale,viewport.clientHeight*.56-point.y*scale)});
     }
-    window.addEventListener('amaterasu-position',event=>update(event.detail.position));
-    window.addEventListener('resize',()=>{configureMapSize();update()});
+    viewport.addEventListener('pointerdown',event=>{if(!isMobile()||event.pointerType==='mouse'&&event.button!==0)return;drag={id:event.pointerId,x:event.clientX,y:event.clientY,startX:offset.x,startY:offset.y,moved:false};viewport.setPointerCapture?.(event.pointerId)});
+    viewport.addEventListener('pointermove',event=>{if(!drag||drag.id!==event.pointerId)return;const dx=event.clientX-drag.x,dy=event.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<8)return;drag.moved=true;manual=true;viewport.classList.add('is-camera-dragging');event.preventDefault();applyOffset(drag.startX+dx,drag.startY+dy)});
+    function endDrag(event){if(!drag||drag.id!==event.pointerId)return;if(drag.moved)suppressClickUntil=performance.now()+450;viewport.releasePointerCapture?.(event.pointerId);drag=null;viewport.classList.remove('is-camera-dragging')}
+    viewport.addEventListener('pointerup',endDrag);viewport.addEventListener('pointercancel',endDrag);
+    viewport.addEventListener('click',event=>{if(performance.now()<suppressClickUntil){event.preventDefault();event.stopImmediatePropagation()}},true);
+    window.addEventListener('amaterasu-position',event=>{if(event.detail.moving)manual=false;if(!manual)update(event.detail.position)});
+    window.addEventListener('resize',()=>{configureMapSize();manual=false;update()});
     update();
   };
   window.initWorldMap=async function(){const d=data(),canvas=document.getElementById('terrain-canvas'),map=document.getElementById('map-world');canvas.width=d.width;canvas.height=d.height;configureMapSize();const character=document.getElementById('amaterasu-char');if(character){character.style.setProperty('--character-sprite',`url('${path(d.characterAsset||'characters/amaterasu-strip.png')}')`);if(d.characterDirectionalAsset)character.style.setProperty('--character-directional-sprite',`url('${path(d.characterDirectionalAsset)}')`);character.style.setProperty('--character-frames',String(d.characterFrames||14))}populate();try{if(d.backgroundAsset)await drawCompletedBackground();else await drawTerrain()}catch(error){console.error('Map background failed to load',error)}};

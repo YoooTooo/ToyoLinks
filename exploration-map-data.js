@@ -22,7 +22,10 @@ window.ACTIVE_MAP_DATA = {
     { id: 'kawa', asset: 'runtime/world-v5/item-marker.webp', x: 670, y: 875, w: 42, kanji: '川', kana: 'かわ', romaji: 'kawa', meaning: 'river' },
     { id: 'eki', asset: 'runtime/world-v5/item-marker.webp', x: 1090, y: 910, w: 42, kanji: '駅', kana: 'えき', romaji: 'eki', meaning: 'station' }
   ],
-  interactionPoints: { home: { x: 730, y: 350 } },
+  interactionPoints: {
+    shrine: { x: 730, y: 365 }, school: { x: 250, y: 270 }, forest: { x: 786, y: 330 }, beach: { x: 1110, y: 455 },
+    shopping: { x: 285, y: 600 }, park: { x: 610, y: 625 }, 'game-center': { x: 950, y: 820 }, station: { x: 1215, y: 850 }
+  },
   walkableMap: {
     bounds: { x: 18, y: 18, w: 1412, h: 1050 },
     passages: [{ x: 675, y: 475, w: 110, h: 145 }],

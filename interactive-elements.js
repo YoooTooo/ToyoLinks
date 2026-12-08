@@ -239,7 +239,7 @@ function omikujiAction(boxElement) {
 
             omikujiResultDiv.style.display = 'flex';
             omikujiPaper.classList.add('revealed');
-            window.dispatchEvent(new CustomEvent('omikuji-result-view',{detail:{fortuneId:resultData.omikuji,result:resultData}}));
+            window.dispatchEvent(new CustomEvent('omikuji-result-view'));
 
             // ★★★ 修正箇所: 再表示時もフラグを立てる ★★★
             clearTimeout(closeGuardTimer);

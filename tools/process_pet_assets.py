@@ -9,17 +9,20 @@ OUT=ROOT/'assets/world-map/runtime/pets'
 OUT.mkdir(parents=True,exist_ok=True)
 
 for pet_id in ('fox','cat','tanuki','slime','onibi','komaneko'):
-    source=Image.open(RAW/f'{pet_id}.png').convert('RGBA')
+    transparent_source=RAW/f'{pet_id}-transparent.png'
+    source_path=transparent_source if transparent_source.exists() else RAW/f'{pet_id}.png'
+    source=Image.open(source_path).convert('RGBA')
     sheet=Image.new('RGBA',(288,72))
     for index in range(4):
         column=index%2; row=index//2
         box=(round(column*source.width/2),round(row*source.height/2),round((column+1)*source.width/2),round((row+1)*source.height/2))
         frame=source.crop(box)
-        keyed=[]
-        for red,green,blue,alpha in frame.getdata():
-            cyan=green>55 and blue>65 and green-red>22 and blue-red>32
-            keyed.append((red,green,blue,0 if cyan else alpha))
-        frame.putdata(keyed)
+        if source_path==RAW/f'{pet_id}.png':
+            keyed=[]
+            for red,green,blue,alpha in frame.getdata():
+                cyan=green>55 and blue>65 and green-red>22 and blue-red>32
+                keyed.append((red,green,blue,0 if cyan else alpha))
+            frame.putdata(keyed)
         bounds=frame.getchannel('A').getbbox()
         if not bounds: continue
         frame=frame.crop(bounds)

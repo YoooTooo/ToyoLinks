@@ -1,16 +1,18 @@
 (function(){
   let actionToken=0;
   function walkTo(key){const point=(window.getActiveMapData?.()||window.ACTIVE_MAP_DATA)?.interactionPoints?.[key];return point?window.moveAmaterasuToMapPoint?.(point.x,point.y)||Promise.resolve():Promise.resolve()}
+  const approached=new Set();
+  async function approachOnce(key){if(approached.has(key))return false;approached.add(key);await walkTo(key);return true}
   const destinations={
     instagram:{url:'https://www.instagram.com/kami_x_nihongo/',external:true,event:'social_click',params:{platform:'instagram'}},
     youtube:{url:'https://www.youtube.com/@kamixnihongo',external:true,event:'social_click',params:{platform:'youtube'}},
     tiktok:{url:'https://www.tiktok.com/@kami.nihongo',external:true,event:'social_click',params:{platform:'tiktok'}},
-    games:{event:'game_list_open',action:async function(context){await walkTo('games');if(context.actionToken!==actionToken)return;openModal(document.getElementById('game-select-modal'),'.game-modal-option.is-live')}},world:{event:'world_enter',action:async function(context){await walkTo('world');if(context.actionToken!==actionToken)return;window.location.href='world.html'}},home:{url:'/',event:'home_open'},
-    pray:{event:'shrine_pray',params:{object_id:'shrine_pray'},action:async function(context){await window.handleShrinePray?.();if(context.actionToken!==actionToken)return;showNotice('参拝(さんぱい)','Prayer','今日もいいことがありますように。')}},
+    games:{event:'game_list_open',action:async function(context){await approachOnce('games');if(context.actionToken!==actionToken)return;openModal(document.getElementById('game-select-modal'),'.game-modal-option.is-live')}},world:{event:'world_enter',action:async function(context){await approachOnce('world');if(context.actionToken!==actionToken)return;window.location.href='world.html'}},home:{url:'/',event:'home_open'},
+    pray:{event:'shrine_pray',params:{object_id:'shrine_pray'},action:async function(context){const first=!approached.has('pray');approached.add('pray');await window.handleShrinePray?.({move:first});if(context.actionToken!==actionToken)return;showNotice('参拝(さんぱい)','Prayer','今日もいいことがありますように。')}},
     discoverBell:{event:'object_interact',params:{object_id:'suzu'},action:function(){showNotice('鈴（すず）','Bell','A bell used at a shrine.') }},
     discoverOmamori:{event:'object_interact',params:{object_id:'omamori'},action:function(){showNotice('お守り（おまもり）','Lucky charm','A charm for protection and good fortune.') }},
     discoverTarget:{event:'object_interact',params:{object_id:'kyudo_target'},action:function(){showNotice('的（まと）','Target','A target used in Japanese archery.') }},
-    openOmikujiModal:{event:'omikuji_open',action:async function(context){const modal=document.getElementById('shrine-omikuji-modal');if(!modal)return;await walkTo('omikuji');if(context.actionToken!==actionToken)return;modal.style.display='flex';modal.setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('map-omikuji-trigger')?.focus(),80)}},
+    openOmikujiModal:{event:'omikuji_open',action:async function(context){const modal=document.getElementById('shrine-omikuji-modal');if(!modal)return;await approachOnce('omikuji');if(context.actionToken!==actionToken)return;modal.style.display='flex';modal.setAttribute('aria-hidden','false');setTimeout(()=>document.getElementById('map-omikuji-trigger')?.focus(),80)}},
     omikuji:{event:'omikuji_open',action:function(){document.getElementById('omikuji-box')?.click()}},
     comingSoon:{event:'facility_soon_click',action:function(context){showNotice(context.facility_name||window.I18N?.t('coming')||'準備中',context.facility_name_en||'Coming Soon',window.I18N?.t('soon')||'Coming Soon · この場所は今後の日本語エピソードで開きます。')}}};
   function track(name,params={}){if(typeof window.gtag==='function')window.gtag('event',name,params)}

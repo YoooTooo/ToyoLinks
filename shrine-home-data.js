@@ -1,9 +1,9 @@
 window.ACTIVE_MAP_DATA={
-  id:'shrine-home',theme:'shrine-home',version:5,width:960,height:720,cellSize:48,spawn:{x:480,y:470},
+  id:'shrine-home',theme:'shrine-home',version:5,width:960,height:720,cellSize:48,spawn:{x:480,y:430},
   prayerPoint:{x:480,y:295},
   interactionPoints:{omikuji:{x:170,y:475},games:{x:790,y:485},instagram:{x:350,y:555},youtube:{x:480,y:555},tiktok:{x:610,y:555},world:{x:480,y:620}},
   mobile:{
-    width:720,height:980,spawn:{x:360,y:560},prayerPoint:{x:360,y:245},interactionPoints:{omikuji:{x:145,y:465},games:{x:550,y:465},instagram:{x:190,y:650},youtube:{x:360,y:650},tiktok:{x:530,y:650},world:{x:360,y:850}},
+    width:720,height:980,spawn:{x:360,y:520},prayerPoint:{x:360,y:245},interactionPoints:{omikuji:{x:145,y:465},games:{x:550,y:465},instagram:{x:190,y:650},youtube:{x:360,y:650},tiktok:{x:530,y:650},world:{x:360,y:850}},
     visualGround:[
       {id:'grass-outer',category:'grass',shape:'fill'},
       {id:'precinct',category:'shrine_precinct',shape:'polygon',points:[[34,55],[686,55],[700,930],[20,930]]},

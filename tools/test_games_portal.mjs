@@ -299,14 +299,22 @@ const homeModalCheck = await evaluate(`(async () => {
   };
   document.querySelector('[data-entity="dojo"]')?.click();
   const modalOpen = await waitUntil(() => document.getElementById('game-select-modal')?.getAttribute('aria-hidden') === 'false');
+  I18N.set('ja');
+  await new Promise(r => setTimeout(r, 250));
   const opts = [...document.querySelectorAll('#game-select-modal .game-modal-option')];
-  document.querySelector('.close-game-select')?.click();
-  document.querySelector('[data-entity="omikuji-booth"]')?.click();
-  const omikujiOpen = await waitUntil(() => document.getElementById('shrine-omikuji-modal')?.getAttribute('aria-hidden') === 'false');
-  document.querySelector('.close-shrine-omikuji')?.click();
+  const modalThumbs = opts.filter(o => {
+    const im = o.querySelector('.game-modal-media img');
+    return im && im.getBoundingClientRect().height >= 80;
+  }).length;
+  const modalCtas = opts.filter(o => (o.querySelector('.game-modal-cta')?.getBoundingClientRect().height || 0) >= 36).length;
+  document.querySelector('#game-select-modal [data-filter-group="modal-players"][data-filter-value="multiplayer"]')?.click();
+  const modalMultiCount = document.querySelectorAll('#game-select-modal .game-modal-option').length;
+  document.querySelector('#game-select-modal [data-filter-group="modal-players"][data-filter-value="all"]')?.click();
   return {
     modalOpen,
-    omikujiOpen,
+    modalThumbs,
+    modalCtas,
+    modalMultiCount,
     count: opts.length,
     ids: opts.map(o => o.dataset.gameId),
     hrefs: opts.map(o => o.href),
@@ -317,8 +325,25 @@ const homeModalCheck = await evaluate(`(async () => {
   };
 })()`);
 
+await saveShot('home-modal-ja');
+const omikujiOpen = await evaluate(`(async () => {
+  document.querySelector('.close-game-select')?.click();
+  document.querySelector('[data-entity="omikuji-booth"]')?.click();
+  const start = Date.now();
+  while (Date.now() - start < 3500) {
+    if (document.getElementById('shrine-omikuji-modal')?.getAttribute('aria-hidden') === 'false') break;
+    await new Promise(r => setTimeout(r, 100));
+  }
+  const open = document.getElementById('shrine-omikuji-modal')?.getAttribute('aria-hidden') === 'false';
+  document.querySelector('.close-shrine-omikuji')?.click();
+  return open;
+})()`);
+
 assert(homeModalCheck.modalOpen, `Dojo click did not open game-select-modal`);
-assert(homeModalCheck.omikujiOpen, `Omikuji booth click did not open shrine-omikuji-modal`);
+assert(homeModalCheck.modalThumbs === 6, `Home modal should have 6 visible thumbnails (>=80px), got ${homeModalCheck.modalThumbs}`);
+assert(homeModalCheck.modalCtas === 6, `Home modal should have 6 visible CTA buttons, got ${homeModalCheck.modalCtas}`);
+assert(homeModalCheck.modalMultiCount === 2, `Home modal multiplayer filter should show 2, got ${homeModalCheck.modalMultiCount}`);
+assert(omikujiOpen, `Omikuji booth click did not open shrine-omikuji-modal`);
 assert(homeModalCheck.count === 6, `Home modal should have 6 games, got ${homeModalCheck.count}`);
 assert(JSON.stringify(homeModalCheck.ids) === JSON.stringify(expectedOrder), `Home modal order mismatch`);
 assert(new Set(homeModalCheck.descs).size === 6, `Home modal should have 6 unique descriptions`);

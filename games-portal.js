@@ -289,40 +289,168 @@
     }
   }
 
-  function renderHomeModal() {
-    const container = document.querySelector('#game-select-modal .game-modal-options');
-    if (!container) return;
+  const modalState = {
+    players: 'all',
+    skill: 'all'
+  };
 
-    const frag = document.createDocumentFragment();
-    for (const game of data.catalog) {
-      const link = document.createElement('a');
-      link.className = 'game-modal-option is-live';
-      link.dataset.gameId = game.id;
-      link.dataset.portalManaged = 'true';
-      link.href = game.href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
+  function createModalCard(game) {
+    const title = getTitle(game);
+    const playersText = formatPlayers(game);
+    const genreText = tr(game.genreKey);
+    const descText = tr(game.descriptionKey);
+    const levelText = game.levelKey ? tr(game.levelKey) : '';
 
-      const head = document.createElement('span');
-      head.className = 'game-modal-head';
+    const link = document.createElement('a');
+    link.className = 'game-modal-option is-live';
+    link.dataset.gameId = game.id;
+    link.dataset.portalManaged = 'true';
+    link.href = game.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
 
-      const strong = document.createElement('strong');
-      strong.textContent = getTitle(game);
+    const media = document.createElement('div');
+    media.className = 'game-modal-media';
 
-      const meta = document.createElement('span');
-      meta.className = 'game-modal-meta';
-      meta.textContent = `${formatPlayers(game)} · ${tr(game.genreKey)}`;
-
-      head.append(strong, meta);
-
-      const desc = document.createElement('small');
-      desc.textContent = tr(game.descriptionKey);
-
-      link.append(head, desc);
-      frag.appendChild(link);
+    const img = document.createElement('img');
+    img.src = game.thumbnail;
+    img.width = 640;
+    img.height = 360;
+    img.alt = game.thumbnailAltKey ? tr(game.thumbnailAltKey) : '';
+    img.loading = 'lazy';
+    img.decoding = 'async';
+    if (game.thumbnailPosition) {
+      img.style.objectPosition = game.thumbnailPosition;
     }
 
+    const fallback = document.createElement('div');
+    fallback.className = 'game-card-fallback';
+    fallback.setAttribute('aria-hidden', 'true');
+    const fbGenre = document.createElement('span');
+    fbGenre.textContent = genreText;
+    const fbTitle = document.createElement('strong');
+    fbTitle.textContent = title;
+    fallback.append(fbGenre, fbTitle);
+
+    img.addEventListener('error', () => {
+      img.hidden = true;
+      media.classList.add('is-fallback');
+    });
+    media.append(img, fallback);
+
+    const body = document.createElement('div');
+    body.className = 'game-modal-body';
+
+    const titleEl = document.createElement('strong');
+    titleEl.className = 'game-modal-title';
+    titleEl.textContent = title;
+
+    const meta = document.createElement('div');
+    meta.className = 'game-modal-meta-row';
+
+    const playersEl = document.createElement('span');
+    playersEl.className = 'game-modal-meta';
+    playersEl.textContent = playersText;
+
+    const sep = document.createElement('span');
+    sep.className = 'game-meta-sep';
+    sep.setAttribute('aria-hidden', 'true');
+    sep.textContent = '·';
+
+    const genreEl = document.createElement('span');
+    genreEl.className = 'game-modal-genre';
+    genreEl.textContent = genreText;
+
+    meta.append(playersEl, sep, genreEl);
+    if (levelText) {
+      const levelEl = document.createElement('span');
+      levelEl.className = 'game-meta-level';
+      levelEl.textContent = levelText;
+      meta.appendChild(levelEl);
+    }
+
+    const desc = document.createElement('small');
+    desc.className = 'game-modal-desc';
+    desc.textContent = descText;
+
+    const tags = document.createElement('div');
+    tags.className = 'game-modal-skills';
+    for (const skillId of game.learningSkills) {
+      const tag = document.createElement('span');
+      tag.className = 'game-skill-tag';
+      tag.textContent = tr(data.skillLabelKeys[skillId] || skillId);
+      tags.appendChild(tag);
+    }
+
+    const cta = document.createElement('span');
+    cta.className = 'game-modal-cta';
+    const icon = document.createElement('span');
+    icon.className = 'game-cta-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    icon.textContent = '▶';
+    const label = document.createElement('span');
+    label.textContent = tr('playNow');
+    cta.append(icon, label);
+
+    body.append(titleEl, meta, desc, tags, cta);
+    link.append(media, body);
+    return link;
+  }
+
+  function renderHomeModal() {
+    const modal = document.getElementById('game-select-modal');
+    const container = modal?.querySelector('.game-modal-options');
+    if (!modal || !container) return;
+
+    let filtersWrap = modal.querySelector('.game-modal-filters');
+    if (!filtersWrap) {
+      filtersWrap = document.createElement('div');
+      filtersWrap.className = 'game-modal-filters';
+      container.before(filtersWrap);
+    }
+    filtersWrap.textContent = '';
+
+    const availableSkills = data.getAvailableSkillFilters();
+    filtersWrap.append(
+      createFilterGroup('modal-players', 'filterPlayers', data.playerFilters, modalState.players, (next) => {
+        modalState.players = next;
+        renderHomeModal();
+        filtersWrap.querySelector(`[data-filter-group="modal-players"][data-filter-value="${next}"]`)?.focus();
+      }),
+      createFilterGroup('modal-skill', 'filterLearn', availableSkills, modalState.skill, (next) => {
+        modalState.skill = next;
+        renderHomeModal();
+        filtersWrap.querySelector(`[data-filter-group="modal-skill"][data-filter-value="${next}"]`)?.focus();
+      })
+    );
+
+    const matches = data.filterGames(modalState.players, modalState.skill);
     container.textContent = '';
+
+    if (matches.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'game-modal-empty';
+      const msg = document.createElement('p');
+      msg.textContent = tr('emptyGames');
+      const reset = document.createElement('button');
+      reset.type = 'button';
+      reset.className = 'games-reset-btn';
+      reset.textContent = tr('resetFilters');
+      reset.addEventListener('click', () => {
+        modalState.players = 'all';
+        modalState.skill = 'all';
+        renderHomeModal();
+        filtersWrap.querySelector('[data-filter-group="modal-players"][data-filter-value="all"]')?.focus();
+      });
+      empty.append(msg, reset);
+      container.appendChild(empty);
+      return;
+    }
+
+    const frag = document.createDocumentFragment();
+    for (const game of matches) {
+      frag.appendChild(createModalCard(game));
+    }
     container.appendChild(frag);
   }
 

@@ -550,29 +550,192 @@
 }
 .games-links a:hover{color:#ffe694}
 
-/* Shrine home quick game modal sync */
-.game-modal-options{
-  max-height:min(54vh,420px);
-  overflow-y:auto;
-  padding-inline-end:2px;
+/* Shrine home game modal: rich thumbnail cards + inline filters */
+.shrine-omikuji-card.game-select-card{
+  display:flex;
+  flex-direction:column;
+  width:min(880px,100%);
+  max-height:min(90dvh,840px);
+  padding:24px 22px 18px;
+  border-radius:12px;
+  text-align:start;
 }
-.game-modal-head{
+.game-select-card .eyebrow,
+.game-select-card h2,
+.game-select-card > p:not(.eyebrow){
+  text-align:center;
+}
+.game-select-card h2{
+  margin:4px 0 4px;
+  font-size:clamp(1.5rem,3vw,2rem);
+}
+.game-select-card > p:not(.eyebrow){
+  margin:0 0 12px;
+  font-size:.88rem;
+}
+.game-modal-filters{
+  display:grid;
+  gap:8px;
+  margin-bottom:14px;
+  padding:10px 12px;
+  border:1px solid #dfd2b1;
+  border-radius:10px;
+  background:#f7efdb;
+}
+.game-modal-filters .filter-legend{
+  width:auto;
+  min-width:68px;
+  margin:0;
+  color:#7a4b25;
+  font-size:.72rem;
+}
+.game-modal-filters .filter-chip{
+  min-height:36px;
+  padding:5px 11px;
+  border:1px solid #cbb990;
+  background:#fffaf0;
+  color:#2b3a30;
+  font-size:.76rem;
+}
+.game-modal-filters .filter-chip:hover{
+  background:#fff1cc;
+  border-color:#b88936;
+}
+.game-modal-filters .filter-chip.is-active,
+.game-modal-filters .filter-chip[aria-pressed="true"]{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fffaf0;
+}
+.game-modal-options{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  grid-auto-rows:max-content;
+  align-content:start;
+  gap:14px;
+  flex:1 1 auto;
+  min-height:0;
+  margin:0 0 14px;
+  overflow-y:auto;
+  padding:2px 4px 6px;
+  text-align:start;
+}
+.game-modal-option.is-live{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  padding:0;
+  border:1px solid #d4c49e;
+  border-radius:12px;
+  background:#fffdf7;
+  color:var(--ink);
+  overflow:hidden;
+  box-shadow:0 6px 16px rgba(24,39,29,.1);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+}
+.game-modal-option.is-live:hover,
+.game-modal-option.is-live:focus-visible{
+  transform:translateY(-2px);
+  border-color:#c69635;
+  background:#fffdf7;
+  box-shadow:0 10px 22px rgba(24,39,29,.16);
+}
+.game-modal-option.is-live:focus-visible{
+  outline:3px solid #d7a83d;
+  outline-offset:2px;
+}
+.game-modal-media{
+  position:relative;
+  flex:0 0 auto;
+  width:100%;
+  aspect-ratio:16/9;
+  background:linear-gradient(135deg,#253e2e,#15241b);
+  overflow:hidden;
+}
+.game-modal-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+.game-modal-media.is-fallback .game-card-fallback{display:flex}
+.game-modal-body{
+  display:flex;
+  flex-direction:column;
+  flex:1;
+  gap:7px;
+  padding:12px 14px 14px;
+}
+.game-modal-title{
+  font-family:'Hina Mincho',serif;
+  font-size:1.12rem;
+  line-height:1.25;
+  color:var(--ink);
+}
+.game-modal-meta-row{
   display:flex;
   flex-wrap:wrap;
-  align-items:baseline;
-  justify-content:space-between;
-  gap:4px 10px;
+  align-items:center;
+  gap:4px 6px;
+  font-size:.76rem;
 }
 .game-modal-meta{
   color:#8f2922;
-  font-size:.74rem;
   font-weight:800;
 }
-.game-modal-option small{
-  margin-top:5px;
-  color:#4f5c53;
-  font-size:.78rem;
-  line-height:1.45;
+.game-modal-genre{
+  color:#4c5a50;
+  font-weight:700;
+}
+.game-modal-desc{
+  margin:0;
+  color:#3b4a40;
+  font-size:.8rem;
+  line-height:1.48;
+}
+.game-modal-skills{
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px;
+}
+.game-modal-skills .game-skill-tag{
+  font-size:.7rem;
+  padding:1px 7px;
+}
+.game-modal-cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  width:100%;
+  min-height:40px;
+  margin-top:auto;
+  padding:8px 12px;
+  border-radius:8px;
+  background:var(--red);
+  color:#fffaf0;
+  font-size:.84rem;
+  font-weight:800;
+}
+.game-modal-option.is-live:hover .game-modal-cta{background:#8b241e}
+.game-modal-empty{
+  grid-column:1/-1;
+  padding:24px 16px;
+  text-align:center;
+  color:#4c5a50;
+}
+.game-modal-empty p{margin:0 0 12px;font-weight:700}
+.game-modal-all{
+  display:block;
+  text-align:center;
+  padding:6px 0 2px;
+}
+@media(min-width:680px){
+  .game-modal-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:679px){
+  .shrine-omikuji-card.game-select-card{padding:18px 14px 14px;max-height:92dvh}
+  .game-modal-filters .filter-chip{min-height:38px}
 }
 
 @media(min-width:769px){

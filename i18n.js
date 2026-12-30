@@ -1,9 +1,93 @@
 (function(){
-  const locales=['ja-hira','ja','en','es','zh-Hans','zh-Hant','ko','id','ar'];
-  const names={'ja-hira':'日本語(ひらがな)',ja:'日本語(漢字)',en:'English',es:'Español','zh-Hans':'简体中文','zh-Hant':'繁體中文',ko:'한국어',id:'Bahasa Indonesia',ar:'العربية'};
+  const locales=['ja-hira','ja','en','es','zh-Hans','zh-Hant','ko','id','ar','pt-BR','vi','th','fr','de','ru'];
+  const names={'ja-hira':'日本語(ひらがな)',ja:'日本語(漢字)',en:'English',es:'Español','zh-Hans':'简体中文','zh-Hant':'繁體中文',ko:'한국어',id:'Bahasa Indonesia',ar:'العربية','pt-BR':'Português (Brasil)','vi':'Tiếng Việt','th':'ไทย','fr':'Français','de':'Deutsch','ru':'Русский'};
   const en={language:'Language',open:'Open menu',close:'Close menu',start:'START HERE',fortune:'Draw Omikuji',games:'Japanese Games',follow:'Follow',videos:'Learn with videos',mini:'Mini lessons',explore:'Explore the World',privacy:'Privacy Policy',shrineHome:'Shrine Home',choose:'Choose a destination',tap:'Tap a label or the ground',fortuneEye:"TODAY'S FORTUNE",fortuneHead:"Ask the shrine for today's Japanese word.",fortuneLead:'Meet your fortune and a Japanese word once a day.',draw:'DRAW YOUR FORTUNE',omikuji:'Omikuji',shrineFortune:'SHRINE FORTUNE',drawOmikuji:'Draw Omikuji',omikujiBody:"Draw an omikuji and meet today's fortune and Japanese word.",drawYour:'Draw Your Fortune',learnPlay:'LEARN THROUGH PLAY',gamesBody:'Practice Japanese while you play.',playNow:'PLAY NOW',story:'Grammar Story',coming:'Coming later',viewAll:'View all games',worldTitle:'Sakuramiya — Tradition and Modern Life',worldTag:'Walk Japan · Learn Japanese',walk:'Click / tap the ground to walk',soon:'Coming Soon · This place will open in a future Japanese episode.',back:'Back to Shrine Home',gamesLead:'Practice hiragana and Japanese while you play.',runnerDesc:'Run, listen, and practice Japanese kana.',preparing:'IN PREPARATION',pending:'Will be added after the public URL is confirmed.',continue:'Continue',shrine:'Shrine',school:'Hoshigamine Academy',forest:'Training Forest',beach:'Beach',shopping:'Sakuramiya Shopping Street',park:'Park',gameCenter:'Game Center',station:'Sakuramiya Station',returnHome:'Return Home',makeWish:'Make a Wish',pray:'Prayer',omikujiBooth:'Draw Omikuji',omikujiPlace:'Omikuji Booth',dojo:'Japanese Games',archery:'Archery Hall',world:'Explore the World',itemSakura:'cherry blossom',itemRiver:'river',itemStation:'station'};
   const dictionaries={
     en,
+    'pt-BR':{
+      language:"Idioma",open:"Abrir menu",close:"Fechar menu",start:"Comece aqui",fortune:"Tirar um omikuji",
+      games:"Jogos de japonês",follow:"Siga-nos",videos:"Aprenda com vídeos",mini:"Miniaulas",explore:"Explore o mundo",
+      privacy:"Política de privacidade",shrineHome:"Início do santuário",choose:"Toque para mover seu personagem",tap:"Toque no nome ou no chão",fortuneEye:"Sorte de hoje",
+      fortuneHead:"Peça ao santuário a palavra japonesa do dia.",fortuneLead:"Descubra sua sorte e aprenda uma palavra em japonês por dia.",draw:"Descubra sua sorte",omikuji:"Omikuji",shrineFortune:"Sorte do santuário",
+      drawOmikuji:"Tirar um omikuji",omikujiBody:"Tire um omikuji e descubra sua sorte e a palavra japonesa do dia.",drawYour:"Veja sua sorte",learnPlay:"Aprenda brincando",gamesBody:"Pratique japonês enquanto joga.",
+      playNow:"Jogar agora",story:"História de gramática",coming:"Em breve",viewAll:"Ver todos os jogos",worldTitle:"Sakuramiya — Tradição e vida moderna",
+      worldTag:"Passeie pelo Japão · Aprenda japonês",walk:"Clique ou toque no chão para andar",soon:"Em breve · Este local abrirá em um próximo episódio.",back:"Voltar ao santuário",gamesLead:"Pratique hiragana e japonês enquanto joga.",
+      runnerDesc:"Corra, ouça e pratique os silabários japoneses.",preparing:"Em preparação",pending:"Será adicionado após a confirmação do link público.",continue:"Continuar",shrine:"Santuário",
+      school:"Academia Hoshigamine",forest:"Floresta de treinamento",beach:"Praia",shopping:"Rua comercial de Sakuramiya",park:"Parque",
+      gameCenter:"Fliperama",station:"Estação de Sakuramiya",returnHome:"Voltar ao início",makeWish:"Fazer um pedido",pray:"Oração",
+      omikujiBooth:"Tirar um omikuji",omikujiPlace:"Quiosque de omikuji",dojo:"Jogos de japonês",archery:"Salão de arco e flecha",world:"Explore o mundo",
+      itemSakura:"flor de cerejeira",itemRiver:"rio",itemStation:"estação"
+    },
+    'vi':{
+      language:"Ngôn ngữ",open:"Mở trình đơn",close:"Đóng trình đơn",start:"Bắt đầu tại đây",fortune:"Rút quẻ",
+      games:"Trò chơi tiếng Nhật",follow:"Theo dõi",videos:"Học qua video",mini:"Bài học ngắn",explore:"Khám phá thế giới",
+      privacy:"Chính sách bảo mật",shrineHome:"Trang chủ đền",choose:"Chạm để di chuyển nhân vật",tap:"Chạm vào tên hoặc mặt đất",fortuneEye:"Vận may hôm nay",
+      fortuneHead:"Hãy xin đền một từ tiếng Nhật hôm nay.",fortuneLead:"Mỗi ngày khám phá vận may và học một từ tiếng Nhật.",draw:"Xem vận may",omikuji:"Omikuji",shrineFortune:"Quẻ ở đền",
+      drawOmikuji:"Rút quẻ omikuji",omikujiBody:"Rút quẻ để xem vận may và học từ tiếng Nhật hôm nay.",drawYour:"Xem vận may",learnPlay:"Học qua trò chơi",gamesBody:"Luyện tiếng Nhật khi chơi.",
+      playNow:"Chơi ngay",story:"Câu chuyện ngữ pháp",coming:"Sắp ra mắt",viewAll:"Xem tất cả trò chơi",worldTitle:"Sakuramiya — Truyền thống và cuộc sống hiện đại",
+      worldTag:"Dạo quanh Nhật Bản · Học tiếng Nhật",walk:"Nhấp hoặc chạm vào mặt đất để đi",soon:"Sắp ra mắt · Địa điểm này sẽ mở trong tập sau.",back:"Về trang chủ đền",gamesLead:"Vừa chơi vừa luyện hiragana và tiếng Nhật.",
+      runnerDesc:"Chạy, lắng nghe và luyện chữ kana.",preparing:"Đang chuẩn bị",pending:"Sẽ thêm sau khi xác nhận đường dẫn công khai.",continue:"Tiếp tục",shrine:"Đền",
+      school:"Học viện Hoshigamine",forest:"Rừng luyện tập",beach:"Bãi biển",shopping:"Phố mua sắm Sakuramiya",park:"Công viên",
+      gameCenter:"Khu trò chơi",station:"Ga Sakuramiya",returnHome:"Về trang chủ",makeWish:"Cầu nguyện",pray:"Lời cầu nguyện",
+      omikujiBooth:"Rút quẻ",omikujiPlace:"Quầy rút quẻ",dojo:"Trò chơi tiếng Nhật",archery:"Nhà tập bắn cung",world:"Khám phá thế giới",
+      itemSakura:"hoa anh đào",itemRiver:"sông",itemStation:"nhà ga"
+    },
+    'th':{
+      language:"ภาษา",open:"เปิดเมนู",close:"ปิดเมนู",start:"เริ่มที่นี่",fortune:"เสี่ยงเซียมซี",
+      games:"เกมภาษาญี่ปุ่น",follow:"ติดตาม",videos:"เรียนผ่านวิดีโอ",mini:"บทเรียนสั้น ๆ",explore:"สำรวจโลก",
+      privacy:"นโยบายความเป็นส่วนตัว",shrineHome:"หน้าหลักศาลเจ้า",choose:"แตะเพื่อย้ายตัวละคร",tap:"แตะชื่อสถานที่หรือพื้น",fortuneEye:"ดวงวันนี้",
+      fortuneHead:"ขอคำศัพท์ภาษาญี่ปุ่นประจำวันจากศาลเจ้า",fortuneLead:"ดูดวงและเรียนคำศัพท์ภาษาญี่ปุ่นวันละคำ",draw:"ดูดวงของคุณ",omikuji:"โอมิคุจิ",shrineFortune:"เซียมซีศาลเจ้า",
+      drawOmikuji:"เสี่ยงเซียมซี",omikujiBody:"เสี่ยงเซียมซีเพื่อดูดวงและเรียนคำศัพท์ภาษาญี่ปุ่นประจำวัน",drawYour:"ดูดวงของคุณ",learnPlay:"เรียนผ่านการเล่น",gamesBody:"ฝึกภาษาญี่ปุ่นไปพร้อมกับการเล่นเกม",
+      playNow:"เล่นเลย",story:"เรื่องเล่าไวยากรณ์",coming:"เร็ว ๆ นี้",viewAll:"ดูเกมทั้งหมด",worldTitle:"ซากุระมิยะ — ประเพณีและชีวิตสมัยใหม่",
+      worldTag:"เดินเที่ยวญี่ปุ่น · เรียนภาษาญี่ปุ่น",walk:"คลิกหรือแตะพื้นเพื่อเดิน",soon:"เร็ว ๆ นี้ · สถานที่นี้จะเปิดในตอนต่อไป",back:"กลับหน้าหลักศาลเจ้า",gamesLead:"ฝึกฮิรางานะและภาษาญี่ปุ่นผ่านเกม",
+      runnerDesc:"วิ่ง ฟัง และฝึกตัวอักษรคานะ",preparing:"อยู่ระหว่างเตรียมการ",pending:"จะเพิ่มเมื่อยืนยันลิงก์สาธารณะแล้ว",continue:"ดำเนินการต่อ",shrine:"ศาลเจ้า",
+      school:"โรงเรียนโฮชิกามิเนะ",forest:"ป่าฝึกฝน",beach:"ชายหาด",shopping:"ย่านการค้าซากุระมิยะ",park:"สวนสาธารณะ",
+      gameCenter:"ศูนย์เกม",station:"สถานีซากุระมิยะ",returnHome:"กลับหน้าหลัก",makeWish:"ขอพร",pray:"คำอธิษฐาน",
+      omikujiBooth:"เสี่ยงเซียมซี",omikujiPlace:"จุดเสี่ยงเซียมซี",dojo:"เกมภาษาญี่ปุ่น",archery:"โรงฝึกยิงธนู",world:"สำรวจโลก",
+      itemSakura:"ดอกซากุระ",itemRiver:"แม่น้ำ",itemStation:"สถานี"
+    },
+    'fr':{
+      language:"Langue",open:"Ouvrir le menu",close:"Fermer le menu",start:"Commencer ici",fortune:"Tirer un omikuji",
+      games:"Jeux de japonais",follow:"Suivez-nous",videos:"Apprendre en vidéo",mini:"Mini-leçons",explore:"Explorer le monde",
+      privacy:"Politique de confidentialité",shrineHome:"Accueil du sanctuaire",choose:"Touchez un endroit pour y déplacer votre personnage",tap:"Touchez un nom ou le sol",fortuneEye:"Chance du jour",
+      fortuneHead:"Demandez au sanctuaire le mot japonais du jour.",fortuneLead:"Découvrez votre chance et un mot japonais chaque jour.",draw:"Découvrez votre chance",omikuji:"Omikuji",shrineFortune:"Prédiction du sanctuaire",
+      drawOmikuji:"Tirer un omikuji",omikujiBody:"Tirez un omikuji pour découvrir votre chance et le mot japonais du jour.",drawYour:"Voir votre chance",learnPlay:"Apprendre en jouant",gamesBody:"Pratiquez le japonais en jouant.",
+      playNow:"Jouer",story:"Histoire de grammaire",coming:"À venir",viewAll:"Voir tous les jeux",worldTitle:"Sakuramiya — Tradition et vie moderne",
+      worldTag:"Parcourez le Japon · Apprenez le japonais",walk:"Cliquez ou touchez le sol pour marcher",soon:"Bientôt disponible · Ce lieu ouvrira dans un prochain épisode.",back:"Retour au sanctuaire",gamesLead:"Entraînez-vous à lire les hiragana et à pratiquer le japonais en jouant.",
+      runnerDesc:"Courez, écoutez et révisez les kana.",preparing:"En préparation",pending:"Le jeu sera ajouté après confirmation du lien public.",continue:"Continuer",shrine:"Sanctuaire",
+      school:"Académie Hoshigamine",forest:"Forêt d’entraînement",beach:"Plage",shopping:"Rue commerçante de Sakuramiya",park:"Parc",
+      gameCenter:"Salle de jeux",station:"Gare de Sakuramiya",returnHome:"Retour à l’accueil",makeWish:"Faire un vœu",pray:"Prière",
+      omikujiBooth:"Tirer un omikuji",omikujiPlace:"Stand d’omikuji",dojo:"Jeux de japonais",archery:"Salle de tir à l’arc",world:"Explorer le monde",
+      itemSakura:"fleur de cerisier",itemRiver:"rivière",itemStation:"gare"
+    },
+    'de':{
+      language:"Sprache",open:"Menü öffnen",close:"Menü schließen",start:"Hier starten",fortune:"Omikuji ziehen",
+      games:"Japanischspiele",follow:"Folgen",videos:"Mit Videos lernen",mini:"Kurzlektionen",explore:"Welt erkunden",
+      privacy:"Datenschutz",shrineHome:"Schrein-Startseite",choose:"Tippe auf eine Stelle, um deine Figur dorthin zu bewegen",tap:"Tippe auf einen Namen oder den Boden",fortuneEye:"Dein Tagesglück",
+      fortuneHead:"Frag den Schrein nach dem japanischen Wort des Tages.",fortuneLead:"Entdecke jeden Tag dein Glück und ein japanisches Wort.",draw:"Entdecke dein Glück",omikuji:"Omikuji",shrineFortune:"Glückslos am Schrein",
+      drawOmikuji:"Omikuji ziehen",omikujiBody:"Zieh ein Omikuji und entdecke dein Glück und das japanische Wort des Tages.",drawYour:"Glückslos ziehen",learnPlay:"Spielend lernen",gamesBody:"Übe Japanisch beim Spielen.",
+      playNow:"Jetzt spielen",story:"Grammatikgeschichte",coming:"Demnächst",viewAll:"Alle Spiele ansehen",worldTitle:"Sakuramiya — Tradition und modernes Leben",
+      worldTag:"Japan erkunden · Japanisch lernen",walk:"Klicke oder tippe zum Gehen auf den Boden",soon:"Demnächst · Dieser Ort öffnet in einer späteren Folge.",back:"Zurück zum Schrein",gamesLead:"Übe beim Spielen Hiragana und Japanisch.",
+      runnerDesc:"Lauf los, hör zu und übe Kana.",preparing:"In Vorbereitung",pending:"Das Spiel wird hinzugefügt, sobald der öffentliche Link bestätigt ist.",continue:"Weiter",shrine:"Schrein",
+      school:"Hoshigamine-Akademie",forest:"Trainingswald",beach:"Strand",shopping:"Einkaufsstraße von Sakuramiya",park:"Park",
+      gameCenter:"Spielhalle",station:"Bahnhof Sakuramiya",returnHome:"Zur Startseite",makeWish:"Etwas wünschen",pray:"Gebet",
+      omikujiBooth:"Omikuji ziehen",omikujiPlace:"Omikuji-Stand",dojo:"Japanischspiele",archery:"Bogenschießhalle",world:"Welt erkunden",
+      itemSakura:"Kirschblüte",itemRiver:"Fluss",itemStation:"Bahnhof"
+    },
+    'ru':{
+      language:"Язык",open:"Открыть меню",close:"Закрыть меню",start:"Начните здесь",fortune:"Вытянуть омикудзи",
+      games:"Игры для изучения японского",follow:"Подписаться",videos:"Учиться по видео",mini:"Мини-уроки",explore:"Исследовать мир",
+      privacy:"Политика конфиденциальности",shrineHome:"Главная страница святилища",choose:"Нажмите в любом месте, чтобы переместить персонажа",tap:"Нажмите на название или на землю",fortuneEye:"Предсказание на сегодня",
+      fortuneHead:"Спросите у святилища японское слово дня.",fortuneLead:"Каждый день узнавайте своё предсказание и новое японское слово.",draw:"Узнать предсказание",omikuji:"Омикудзи",shrineFortune:"Предсказание святилища",
+      drawOmikuji:"Вытянуть омикудзи",omikujiBody:"Вытяните омикудзи, чтобы узнать предсказание и японское слово дня.",drawYour:"Узнать судьбу",learnPlay:"Учитесь играя",gamesBody:"Практикуйте японский во время игры.",
+      playNow:"Играть",story:"Грамматическая история",coming:"Скоро",viewAll:"Все игры",worldTitle:"Сакура́мия — традиции и современная жизнь",
+      worldTag:"Путешествуйте по Японии · Учите японский",walk:"Нажмите на землю, чтобы идти",soon:"Скоро · Это место откроется в одном из следующих эпизодов.",back:"Вернуться к святилищу",gamesLead:"Изучайте хирагану и японский язык в игре.",
+      runnerDesc:"Бегайте, слушайте и повторяйте знаки каны.",preparing:"В разработке",pending:"Игра появится после подтверждения ссылки.",continue:"Продолжить",shrine:"Святилище",
+      school:"Академия Хосигаминэ",forest:"Тренировочный лес",beach:"Пляж",shopping:"Торговая улица Сакурамии",park:"Парк",
+      gameCenter:"Игровой центр",station:"Станция Сакурамия",returnHome:"На главную",makeWish:"Загадать желание",pray:"Молитва",
+      omikujiBooth:"Вытянуть омикудзи",omikujiPlace:"Киоск омикудзи",dojo:"Игры для изучения японского",archery:"Зал для стрельбы из лука",world:"Исследовать мир",
+      itemSakura:"цветок сакуры",itemRiver:"река",itemStation:"станция"
+    },
     ar:{...en,
       language:'اللغة',open:'فتح القائمة',close:'إغلاق القائمة',start:'ابدأ هنا',fortune:'اسحب بطاقة الحظ',games:'ألعاب اللغة اليابانية',follow:'تابعنا',videos:'تعلّم بالفيديو',mini:'دروس قصيرة',explore:'استكشف العالم',privacy:'سياسة الخصوصية',shrineHome:'الصفحة الرئيسية للمزار',tap:'اضغط على اسم المكان أو على الأرض',
       fortuneEye:'حظ اليوم',fortuneHead:'اسأل المزار عن كلمة اليوم باليابانية.',fortuneLead:'اكتشف حظك وتعلّم كلمة يابانية جديدة كل يوم.',draw:'اكتشف حظك',omikuji:'أوميكوجي',shrineFortune:'بطاقة الحظ في المزار',drawOmikuji:'اسحب بطاقة أوميكوجي',omikujiBody:'اسحب بطاقة لتكتشف حظك وكلمة اليوم باليابانية.',drawYour:'اكتشف حظك',
@@ -25,7 +109,7 @@
     for(const language of navigator.languages||[navigator.language]){
       if(/^zh-(TW|HK|MO|Hant)/i.test(language))return'zh-Hant';
       if(/^zh/i.test(language))return'zh-Hans';
-      const short=language?.split('-')[0].toLowerCase();if(['ja','en','es','ko','id','ar'].includes(short))return short;
+      const short=language?.split('-')[0].toLowerCase();if(short==='pt')return 'pt-BR';if(locales.includes(short))return short;
     }
     return'en';
   }
@@ -40,10 +124,11 @@
     text('.menu-toggle .sr-only',document.querySelector('.sidebar')?.classList.contains('is-open')?'close':'open');text('.privacy-link','privacy');
     if(home){text('.brand span','shrineHome');text('.nav-kicker','start');[['fortune','omikuji'],['games','games'],['follow','follow'],['videos','videos'],['mini','mini'],['explore','explore']].forEach(([a,b],i)=>{text('#site-nav .nav-item b',a,i);text('#site-nav .nav-item small',b,i)});text('#map-title','shrineHome');text('.map-toolbar>span','choose');text('.map-hint','tap');text('.shrine-copy .eyebrow','fortuneEye');text('#shrine-title','fortuneHead');text('.shrine-copy>p:last-child','fortuneLead');text('#omikuji-message','draw');text('#shrine-omikuji-modal .eyebrow','shrineFortune');text('#shrine-omikuji-title','drawOmikuji');text('#shrine-omikuji-title+ p','omikujiBody');text('#map-omikuji-trigger strong','drawYour');text('#game-select-modal .eyebrow','learnPlay');text('#game-select-title','games');text('#game-select-title+ p','gamesBody');text('.game-modal-option.is-coming strong','story');text('.game-modal-option.is-coming small','coming');text('.game-modal-all','viewAll')}
     if(world){text('#map-title','worldTitle');text('.map-toolbar>span','worldTag');text('.map-hint','walk');[['shrine','returnHome'],['school','school'],['forest','forest'],['beach','beach'],['shopping','shopping'],['park','park'],['station','station']].forEach(([a,b],i)=>{text('#site-nav .nav-item b',a,i);text('#site-nav .nav-item small',b,i)})}
-    if(games){text('.back-home','back');text('.games-shell .eyebrow','learnPlay');text('.games-shell>h1','games');text('.games-lead','gamesLead');text('.game-card.is-live span','playNow');text('.game-card.is-live p','runnerDesc');text('.game-card:not(.is-live) span','preparing');text('.game-card:not(.is-live) h2','story');text('.game-card:not(.is-live) p','pending')}
-    if(home || games){
-      document.querySelectorAll('.game-card.is-live span,.game-modal-option.is-live small').forEach(node=>{node.dataset.originalLabel??=node.textContent;node.textContent=['ar','id','zh-Hant'].includes(locale)?t('playNow'):node.dataset.originalLabel});
-    }
+    if(games){text('.back-home','back');text('.games-shell .eyebrow','learnPlay');text('.games-shell>h1','games');text('.games-lead','gamesLead');text('.game-card.is-live p','runnerDesc');text('.game-card:not(.is-live) span','preparing');text('.game-card:not(.is-live) h2','story');text('.game-card:not(.is-live) p','pending')}
+    document.querySelectorAll('.game-card.is-live span,.game-modal-option.is-live small').forEach(node=>{
+      node.dataset.originalLabel??=node.textContent;
+      node.textContent=node.matches('small') && ['ja','ja-hira','en','es','ko','zh-Hans'].includes(locale)?node.dataset.originalLabel:t('playNow');
+    });
     document.documentElement.dir=locale==='ar'?'rtl':'ltr';
     applyData();document.documentElement.lang=locale.startsWith('ja')?'ja':locale;
   }

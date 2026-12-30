@@ -1,1 +1,56 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Kami × Nihongo Japanese learning games."><title>Japanese Games | Kami × Nihongo</title><link rel="icon" href="/assets/favicon.ico"><link rel="stylesheet" href="style.css"><script src="i18n.js" defer></script><script src="analytics.js" data-no-tracking></script></head><body class="games-page"><main class="games-shell"><a class="back-home" href="/">神社ホームへ戻る · Shrine Home</a><p class="eyebrow">LEARN THROUGH PLAY</p><h1>日本語ゲーム</h1><p class="games-lead">遊びながら、ひらがなと日本語を練習しよう。</p><div class="game-grid"><a class="game-card is-live" href="https://yoootooo.github.io/kami-nihongo-games/" target="_blank" rel="noopener noreferrer"><span>PLAY NOW</span><h2>Amaterasu Learning Runner</h2><p>Run, listen, and practice Japanese kana.</p></a><a class="game-card is-live" data-game-id="one-question-one-kill" href="https://yoootooo.github.io/kami-nihongo-games/apps/one-question-one-kill/dist/" target="_blank" rel="noopener noreferrer"><span>PLAY NOW</span><h2>One Question, One Kill</h2></a><a class="game-card is-live" data-game-id="cursed-home-run" href="https://yoootooo.github.io/kami-nihongo-games/apps/cursed-home-run/dist/" target="_blank" rel="noopener noreferrer"><span>PLAY NOW</span><h2>Cursed Home Run</h2></a><a class="game-card is-live" data-game-id="kana-drop" href="https://yoootooo.github.io/kami-nihongo-games/apps/kana-drop/dist/" target="_blank" rel="noopener noreferrer"><span>PLAY NOW</span><h2>Kana Drop</h2></a><a class="game-card is-live" data-game-id="kotodama-adventure" href="https://yoootooo.github.io/kami-nihongo-games/apps/kotodama-adventure/" target="_blank" rel="noopener noreferrer"><span>PLAY NOW</span><h2>Kotodama Adventure</h2></a><a class="game-card is-live" data-game-id="nihongo-maou" href="https://yoootooo.github.io/kami-nihongo-games/apps/nihongo-maou/dist/" target="_blank" rel="noopener noreferrer"><span>PLAY NOW</span><h2>日本語魔王</h2></a></div><nav class="games-links" aria-label="その他の導線"><a href="world.html">Explore the World</a><a href="https://www.youtube.com/@kamixnihongo" target="_blank" rel="noopener noreferrer">YouTube</a><a href="/privacy.html">Privacy Policy</a></nav></main></body></html>
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="description" content="Explore Kami × Nihongo Japanese learning games by player count and Japanese skills.">
+  <title>Japanese Games | Kami × Nihongo</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="style.css">
+  <script src="i18n.js" defer></script>
+  <script src="games-data.js" defer></script>
+  <script src="games-portal.js" defer></script>
+  <script src="analytics.js" data-no-tracking></script>
+</head>
+<body class="games-page">
+  <main class="games-shell">
+    <div class="games-topbar">
+      <a class="back-home" href="/">神社ホームへ戻る · Shrine Home</a>
+      <div class="games-lang-slot"></div>
+    </div>
+
+    <header class="games-header">
+      <p class="eyebrow">LEARN THROUGH PLAY</p>
+      <h1>Japanese Games</h1>
+      <p class="games-lead">Find your next adventure.</p>
+    </header>
+
+    <section class="games-controls" aria-label="Game filters">
+      <div class="games-filters" id="games-filters"></div>
+      <p class="games-status" id="games-status" role="status" aria-live="polite"></p>
+    </section>
+
+    <div class="game-grid" id="games-grid">
+      <noscript>
+        <article class="game-card is-live" data-game-id="amaterasu-runner"><div class="game-card-body"><h2 class="game-card-title">Amaterasu Learning Runner</h2><div class="game-card-footer"><a class="game-card-cta" href="https://yoootooo.github.io/kami-nihongo-games/" target="_blank" rel="noopener noreferrer">Play Now</a></div></div></article>
+        <article class="game-card is-live" data-game-id="one-question-one-kill"><div class="game-card-body"><h2 class="game-card-title">One Question, One Kill</h2><div class="game-card-footer"><a class="game-card-cta" href="https://yoootooo.github.io/kami-nihongo-games/apps/one-question-one-kill/dist/" target="_blank" rel="noopener noreferrer">Play Now</a></div></div></article>
+        <article class="game-card is-live" data-game-id="cursed-home-run"><div class="game-card-body"><h2 class="game-card-title">Cursed Home Run</h2><div class="game-card-footer"><a class="game-card-cta" href="https://yoootooo.github.io/kami-nihongo-games/apps/cursed-home-run/dist/" target="_blank" rel="noopener noreferrer">Play Now</a></div></div></article>
+        <article class="game-card is-live" data-game-id="kana-drop"><div class="game-card-body"><h2 class="game-card-title">Kana Drop</h2><div class="game-card-footer"><a class="game-card-cta" href="https://yoootooo.github.io/kami-nihongo-games/apps/kana-drop/dist/" target="_blank" rel="noopener noreferrer">Play Now</a></div></div></article>
+        <article class="game-card is-live" data-game-id="kotodama-adventure"><div class="game-card-body"><h2 class="game-card-title">Kotodama Adventure</h2><div class="game-card-footer"><a class="game-card-cta" href="https://yoootooo.github.io/kami-nihongo-games/apps/kotodama-adventure/" target="_blank" rel="noopener noreferrer">Play Now</a></div></div></article>
+        <article class="game-card is-live" data-game-id="nihongo-maou"><div class="game-card-body"><h2 class="game-card-title">日本語魔王</h2><div class="game-card-footer"><a class="game-card-cta" href="https://yoootooo.github.io/kami-nihongo-games/apps/nihongo-maou/dist/" target="_blank" rel="noopener noreferrer">Play Now</a></div></div></article>
+      </noscript>
+    </div>
+
+    <section class="games-empty" id="games-empty" role="status" aria-live="polite" hidden>
+      <p class="games-empty-message">No games match these filters.</p>
+      <button type="button" class="games-reset-btn">Reset filters</button>
+    </section>
+
+    <nav class="games-links" data-i18n-aria="portalFooterNav" aria-label="More links">
+      <a href="world.html" data-i18n="explore">Explore the World</a>
+      <a href="https://www.youtube.com/@kamixnihongo" target="_blank" rel="noopener noreferrer">YouTube</a>
+      <a href="/privacy.html" data-i18n="privacy">Privacy Policy</a>
+    </nav>
+  </main>
+</body>
+</html>

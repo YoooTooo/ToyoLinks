@@ -29,8 +29,11 @@
   modal?.addEventListener('click',event=>{if(event.target===modal)closeShrineModal()});
   function closeGameModal(){if(!gameModal)return;gameModal.style.display='none';gameModal.setAttribute('aria-hidden','true')}
   document.querySelector('.close-game-select')?.addEventListener('click',closeGameModal);
-  gameModal?.addEventListener('click',event=>{if(event.target===gameModal)closeGameModal()});
-  document.querySelector('[data-game-id="amaterasu-runner"]')?.addEventListener('click',event=>track('game_launch',{game_id:event.currentTarget.dataset.gameId,source:'dojo',entry_point:'dojo',map_id:window.ACTIVE_MAP_DATA?.id}));
+  gameModal?.addEventListener('click',event=>{
+    if(event.target===gameModal){closeGameModal();return}
+    const option=event.target.closest('[data-game-id]');
+    if(option)track('game_launch',{game_id:option.dataset.gameId,source:'dojo',entry_point:'dojo',map_id:window.ACTIVE_MAP_DATA?.id});
+  });
   document.querySelector('.game-modal-all')?.addEventListener('click',()=>track('game_list_open',{source:'dojo_modal',entry_point:'dojo_modal',map_id:window.ACTIVE_MAP_DATA?.id}));
   document.querySelectorAll('.quick-actions [data-map-destination]').forEach(control=>control.addEventListener('click',event=>{const key=control.dataset.mapDestination;event.preventDefault();document.querySelectorAll('.quick-actions [data-map-destination]').forEach(item=>item.classList.toggle('is-selected',item===control));if(['instagram','youtube','tiktok'].includes(key))walkTo(key);window.activateMapDestination(key,'quick_action');setTimeout(()=>control.classList.remove('is-selected'),1400)}));
   document.addEventListener('keydown',event=>{if(event.key!=='Escape')return;if(modal?.style.display==='flex')closeShrineModal();if(gameModal?.style.display==='flex')closeGameModal()});

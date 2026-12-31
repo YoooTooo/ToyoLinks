@@ -126,6 +126,9 @@
 
 /* Exploration v5: completed artwork background with interactive overlays. */
 .world-background{position:absolute;inset:0;width:100%;height:100%;z-index:0;object-fit:fill;user-select:none;pointer-events:none;image-rendering:auto}
+.world-foreground{position:absolute;inset:0;width:100%;height:100%;z-index:2000;object-fit:fill;user-select:none;pointer-events:none;image-rendering:auto}
+.map-object.cutout{transform:none;pointer-events:none}
+.map-object.cutout img{width:100%;height:100%;object-fit:fill;filter:none;image-rendering:auto}
 .exploration-shell #terrain-canvas{z-index:1;pointer-events:none}
 .map-object.background-hotspot{transform:translate(-50%,-50%);overflow:visible;background:transparent}
 .map-object.background-hotspot .facility-label{bottom:auto;transform:translate(-50%,-50%)}

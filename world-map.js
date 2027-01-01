@@ -1,12 +1,12 @@
 (function(){
-  const base='assets/world-map/';
+  const base='/assets/world-map/';
   function data(){const source=window.ACTIVE_MAP_DATA;if(source.mobile&&matchMedia('(max-width:768px)').matches)return{...source,...source.mobile};return source}
   window.getActiveMapData=data;
   function segmentDistance(point,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],length=dx*dx+dy*dy;if(!length)return Math.hypot(point.x-a[0],point.y-a[1]);const t=Math.max(0,Math.min(1,((point.x-a[0])*dx+(point.y-a[1])*dy)/length));return Math.hypot(point.x-(a[0]+t*dx),point.y-(a[1]+t*dy))}
   window.getMapZoneAt=function(point){const zones=data().zoneMap||[];return zones.find(zone=>zone.shape==='rect'?point.x>=zone.x&&point.x<=zone.x+zone.w&&point.y>=zone.y&&point.y<=zone.y+zone.h:zone.shape==='corridor'&&zone.points.some((current,index)=>index&&segmentDistance(point,zone.points[index-1],current)<=zone.width/2))||null};
   function jstKey(){const d=data();return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tokyo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())+`-${d.id}-v${d.version}`}
   function hash(text){let h=2166136261;for(const c of String(text)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
-  function path(asset){return asset.startsWith('assets/')?asset:base+asset}
+  function path(asset){if(asset.startsWith('/'))return asset;return asset.startsWith('assets/')?'/'+asset:base+asset}
   function load(asset){return new Promise((resolve,reject)=>{const image=new Image();let retried=false;image.onload=()=>resolve(image);image.onerror=()=>{if(retried){reject(new Error(`Unable to load map asset: ${asset}`));return}retried=true;const url=new URL(path(asset),location.href);url.searchParams.set('v',String(data().version||1));image.src=url};image.src=path(asset)})}
   function seamlessPattern(ctx,image,size=72){const tile=document.createElement('canvas');tile.width=tile.height=size;const t=tile.getContext('2d');t.imageSmoothingEnabled=false;const sx=Math.round(image.width*.18),sy=Math.round(image.height*.18),sw=image.width-sx*2,sh=image.height-sy*2;t.drawImage(image,sx,sy,sw,sh,0,0,size,size);return ctx.createPattern(tile,'repeat')}
   function scaledPattern(ctx,image,scale=1){const pattern=ctx.createPattern(image,'repeat');if(pattern?.setTransform)pattern.setTransform(new DOMMatrix().scale(scale));return pattern}

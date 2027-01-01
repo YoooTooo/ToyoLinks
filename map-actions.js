@@ -11,7 +11,7 @@
     instagram:{url:'https://www.instagram.com/kami_x_nihongo/',external:true,event:'social_click',params:{platform:'instagram'}},
     youtube:{url:'https://www.youtube.com/@kamixnihongo',external:true,event:'social_click',params:{platform:'youtube'}},
     tiktok:{url:'https://www.tiktok.com/@kami.nihongo',external:true,event:'social_click',params:{platform:'tiktok'}},
-    games:{event:'game_list_open',action:async function(context){await approachOnce('games');if(context.actionToken!==actionToken)return;openModal(document.getElementById('game-select-modal'),'.game-modal-option.is-live')}},world:{event:'world_enter',action:async function(context){await approachOnce('world');if(context.actionToken!==actionToken)return;window.location.href='world.html'}},home:{url:'/',event:'home_open'},
+    games:{event:'game_list_open',action:async function(context){await approachOnce('games');if(context.actionToken!==actionToken)return;openModal(document.getElementById('game-select-modal'),'.game-modal-option.is-live')}},world:{event:'world_enter',action:async function(context){await approachOnce('world');if(context.actionToken!==actionToken)return;window.location.href=window.I18N?.pageUrl?.('world')||'/world.html'}},home:{event:'home_open',action:function(){window.location.href=window.I18N?.pageUrl?.('home')||'/'}},
     pray:{event:'shrine_pray',params:{object_id:'shrine_pray'},action:async function(context){
       const precinctModal=document.getElementById('shrine-precinct-modal');
       if(precinctModal){

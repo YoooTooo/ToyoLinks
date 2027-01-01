@@ -1179,8 +1179,38 @@
   for(const [code,extra] of Object.entries(supportDictionaries)){
     if(dictionaries[code])Object.assign(dictionaries[code],extra);
   }
+  const seoSlugs={en:'',ja:'ja',es:'es','zh-Hans':'zh-hans','zh-Hant':'zh-hant',ko:'ko',id:'id',ar:'ar','pt-BR':'pt-br',vi:'vi',th:'th',fr:'fr',de:'de',ru:'ru'};
+  const slugToLocale=Object.fromEntries(Object.entries(seoSlugs).filter(([,slug])=>slug).map(([code,slug])=>[slug,code]));
+  function urlLocale(){
+    const declared=document.documentElement.dataset.seoLocale;
+    if(declared&&locales.includes(declared))return declared;
+    const seg=location.pathname.replace(/^\/+/,'').split('/')[0]?.toLowerCase()||'';
+    return slugToLocale[seg]||null;
+  }
+  function currentPage(){
+    const p=location.pathname;
+    if(p.endsWith('/world.html'))return'world';
+    if(p.endsWith('/games.html'))return'games';
+    if(p.endsWith('/privacy.html'))return'privacy';
+    return'home';
+  }
+  function pageUrl(page,loc=locale){
+    if(page==='privacy')return'/privacy.html';
+    const mapped=loc==='ja-hira'?'ja':loc;
+    const slug=seoSlugs[mapped]??'';
+    const prefix=slug?`/${slug}`:'';
+    if(page==='games')return`${prefix}/games.html`;
+    if(page==='world')return`${prefix}/world.html`;
+    return`${prefix}/`;
+  }
   function detect(){
-    const saved=localStorage.getItem('kami-nihongo-language');if(locales.includes(saved))return saved;
+    const fixed=urlLocale();
+    const saved=localStorage.getItem('kami-nihongo-language');
+    if(fixed){
+      if(fixed==='ja'&&saved==='ja-hira')return'ja-hira';
+      return fixed;
+    }
+    if(locales.includes(saved))return saved;
     for(const language of navigator.languages||[navigator.language]){
       if(/^zh-(TW|HK|MO|Hant)/i.test(language))return'zh-Hant';
       if(/^zh/i.test(language))return'zh-Hans';
@@ -1203,7 +1233,7 @@
   const entityKeys={shrine:['shrine','returnHome'],'omikuji-booth':['omikujiBooth','omikujiPlace'],dojo:['dojo','archery'],instagram:['Instagram','follow'],youtube:['YouTube','videos'],tiktok:['TikTok','mini'],'world-exit':['world','explore'],school:['school','school'],forest:['forest','forest'],beach:['beach','beach'],shopping:['shopping','shopping'],park:['park','park'],'game-center':['gameCenter','story'],station:['station','station']};
   function entity(entry,mapId){const value=key=>dictionaries[locale]?.[key]??en[key]??key;if(entry.id==='shrine')return mapId==='exploration'?{label:value('shrine'),sub:value('returnHome')}:{label:value('makeWish'),sub:value('pray')};const keys=entityKeys[entry.id];if(!keys)return{label:entry.label||'',sub:entry.ja||entry.en||''};const label=keys[0][0]===keys[0][0].toUpperCase()?keys[0]:value(keys[0]);return{label,sub:value(keys[1])}}
   function bindPage(){
-    const path=location.pathname,home=path==='/'||path.endsWith('/index.html'),world=path.endsWith('/world.html'),games=path.endsWith('/games.html');
+    const page=currentPage(),home=page==='home',world=page==='world',games=page==='games';
     text('.menu-toggle .sr-only',document.querySelector('.sidebar')?.classList.contains('is-open')?'close':'open');text('.privacy-link','privacy');
     if(home){text('.brand span','shrineHome');text('.nav-kicker','start');[['fortune','omikuji'],['games','games'],['follow','follow'],['videos','videos'],['mini','mini'],['explore','explore']].forEach(([a,b],i)=>{text('#site-nav .nav-item b',a,i);text('#site-nav .nav-item small',b,i)});text('#map-title','shrineHome');text('.map-toolbar>span','choose');text('.map-hint','tap');text('.shrine-copy .eyebrow','fortuneEye');text('#shrine-title','fortuneHead');text('.shrine-copy>p:last-child','fortuneLead');text('#omikuji-message','draw');text('#shrine-omikuji-modal .eyebrow','shrineFortune');text('#shrine-omikuji-title','drawOmikuji');text('#shrine-omikuji-title+ p','omikujiBody');text('#map-omikuji-trigger strong','drawYour');text('#game-select-modal .eyebrow','learnPlay');text('#game-select-title','games');text('#game-select-title+ p','gamesBody');text('.game-modal-option.is-coming strong','story');text('.game-modal-option.is-coming small','coming');text('.game-modal-all','viewAll')}
     if(world){text('#map-title','worldTitle');text('.map-toolbar>span','worldTag');text('.map-hint','walk');[['shrine','returnHome'],['school','school'],['forest','forest'],['beach','beach'],['shopping','shopping'],['park','park'],['station','station']].forEach(([a,b],i)=>{text('#site-nav .nav-item b',a,i);text('#site-nav .nav-item small',b,i)})}
@@ -1215,8 +1245,8 @@
     document.documentElement.dir=locale==='ar'?'rtl':'ltr';
     applyData();document.documentElement.lang=locale.startsWith('ja')?'ja':locale;
   }
-  function selector(){const wrap=document.createElement('label');wrap.className='language-picker';wrap.innerHTML='<span></span><select></select>';wrap.querySelector('span').textContent=t('language');const select=wrap.querySelector('select');select.setAttribute('aria-label',t('language'));for(const code of locales){const option=document.createElement('option');option.value=code;option.textContent=names[code];select.appendChild(option)}select.value=locale;select.addEventListener('change',()=>set(select.value));return wrap}
-  function set(next){if(!locales.includes(next))return;locale=next;localStorage.setItem('kami-nihongo-language',locale);document.querySelectorAll('.language-picker').forEach(node=>node.remove());mount();bindPage();window.dispatchEvent(new CustomEvent('languagechange',{detail:{locale}}))}
+  function selector(){const wrap=document.createElement('label');wrap.className='language-picker';wrap.innerHTML='<span></span><select></select>';wrap.querySelector('span').textContent=t('language');const select=wrap.querySelector('select');select.setAttribute('aria-label',t('language'));for(const code of locales){const option=document.createElement('option');option.value=code;option.textContent=names[code];select.appendChild(option)}select.value=locale;select.addEventListener('change',()=>{const next=select.value;if(!locales.includes(next))return;const page=currentPage();if(page!=='privacy'){const targetUrl=pageUrl(page,next);const normalizedCurrent=location.pathname.replace(/\/index\.html$/,'/');if(targetUrl!==normalizedCurrent&&next!=='ja-hira'){try{localStorage.setItem('kami-nihongo-language',next)}catch{}location.href=targetUrl;return}}set(next)});return wrap}
+  function set(next){if(!locales.includes(next))return;locale=next;try{localStorage.setItem('kami-nihongo-language',locale)}catch{}document.querySelectorAll('.language-picker').forEach(node=>node.remove());mount();bindPage();window.dispatchEvent(new CustomEvent('languagechange',{detail:{locale}}))}
   function mount(){const anchor=document.querySelector('.social-links,.privacy-link');const portalSlot=document.querySelector('.games-lang-slot');const side=selector();if(anchor)anchor.before(side);else if(portalSlot){side.classList.add('is-inline');portalSlot.appendChild(side)}else{side.classList.add('is-standalone');document.body.prepend(side)}const mobileHeader=document.querySelector('.mobile-header .menu-toggle');if(mobileHeader){const mobile=selector();mobile.classList.add('is-mobile');mobileHeader.before(mobile)}}
-  window.I18N={t,entity,get locale(){return locale},set,apply:applyData};document.addEventListener('DOMContentLoaded',()=>{mount();bindPage()});
+  window.I18N={t,entity,pageUrl,get locale(){return locale},set,apply:applyData};document.addEventListener('DOMContentLoaded',()=>{mount();bindPage()});
 })();

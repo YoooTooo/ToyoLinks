@@ -12,7 +12,7 @@
   function close(){if(!modal)return;modal.classList.remove('is-open')}
   window.collectWorldItem=function(item,element){
     if(collected.has(item.id))return;collected.add(item.id);write(collected);element.hidden=true;
-    const view=ensureModal();view.querySelector('img').src=`assets/world-map/${item.asset}`;view.querySelector('#world-item-kanji').textContent=item.kanji;view.querySelector('.item-kana').textContent=item.kana;view.querySelector('.item-romaji').textContent=item.romaji;view.querySelector('.item-meaning').textContent=item.meaning;view.classList.add('is-open');view.querySelector('.world-item-close').focus();
+    const view=ensureModal();view.querySelector('img').src=`/assets/world-map/${item.asset}`;view.querySelector('#world-item-kanji').textContent=item.kanji;view.querySelector('.item-kana').textContent=item.kana;view.querySelector('.item-romaji').textContent=item.romaji;view.querySelector('.item-meaning').textContent=item.meaning;view.classList.add('is-open');view.querySelector('.world-item-close').focus();
     if(typeof window.gtag==='function')window.gtag('event','world_item_collect',{item_id:item.id,kanji:item.kanji,map_id:window.ACTIVE_MAP_DATA?.id,page_path:location.pathname});
   };
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&modal?.classList.contains('is-open'))close()});

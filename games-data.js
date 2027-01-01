@@ -32,7 +32,7 @@
       playerCounts: [1, 2],
       learningSkills: ['hiragana', 'katakana', 'listening'],
       levelKey: 'levelBeginner',
-      thumbnail: 'assets/games/amaterasu-runner.webp',
+      thumbnail: '/assets/games/amaterasu-runner.webp',
       thumbnailAltKey: 'gameRunnerAlt',
       thumbnailPosition: 'center center',
       href: 'https://yoootooo.github.io/kami-nihongo-games/'
@@ -45,7 +45,7 @@
       playerCounts: [1, 2],
       learningSkills: ['grammar', 'kanji'],
       levelKey: 'levelN5N3',
-      thumbnail: 'assets/games/one-question-one-kill.webp',
+      thumbnail: '/assets/games/one-question-one-kill.webp',
       thumbnailAltKey: 'gameOqokAlt',
       thumbnailPosition: 'center center',
       href: 'https://yoootooo.github.io/kami-nihongo-games/apps/one-question-one-kill/dist/'
@@ -58,7 +58,7 @@
       playerCounts: [1],
       learningSkills: ['kanji'],
       levelKey: 'levelN5N3',
-      thumbnail: 'assets/games/cursed-home-run.webp',
+      thumbnail: '/assets/games/cursed-home-run.webp',
       thumbnailAltKey: 'gameChrAlt',
       thumbnailPosition: 'center center',
       href: 'https://yoootooo.github.io/kami-nihongo-games/apps/cursed-home-run/dist/'
@@ -71,7 +71,7 @@
       playerCounts: [1],
       learningSkills: ['hiragana', 'katakana', 'vocabulary', 'kanji'],
       levelKey: 'levelBeginnerN5',
-      thumbnail: 'assets/games/kana-drop.webp',
+      thumbnail: '/assets/games/kana-drop.webp',
       thumbnailAltKey: 'gameKanaDropAlt',
       thumbnailPosition: 'center center',
       href: 'https://yoootooo.github.io/kami-nihongo-games/apps/kana-drop/dist/'
@@ -84,7 +84,7 @@
       playerCounts: [1],
       learningSkills: ['kanji', 'vocabulary', 'grammar', 'reading'],
       levelKey: 'levelN5',
-      thumbnail: 'assets/games/kotodama-adventure.webp',
+      thumbnail: '/assets/games/kotodama-adventure.webp',
       thumbnailAltKey: 'gameKotodamaAlt',
       thumbnailPosition: 'center center',
       href: 'https://yoootooo.github.io/kami-nihongo-games/apps/kotodama-adventure/'
@@ -97,7 +97,7 @@
       playerCounts: [1],
       learningSkills: ['reading'],
       levelKey: 'levelN5N4',
-      thumbnail: 'assets/games/nihongo-maou.webp',
+      thumbnail: '/assets/games/nihongo-maou.webp',
       thumbnailAltKey: 'gameMaouAlt',
       thumbnailPosition: 'center center',
       href: 'https://yoootooo.github.io/kami-nihongo-games/apps/nihongo-maou/dist/'

@@ -12,7 +12,10 @@
   const defaultFortune = ['unknown', 'Share my fortune!', 'Can you beat my luck?'];
   let current = defaultFortune, busy = false, imagePromise, readyFile, copyTimer, imageKey;
   let firstShare, firstSave;
-  const pageUrl = () => new URL('index.html#shrine', location.href);
+  const pageUrl = () => {
+    const homePath = window.I18N?.pageUrl?.('home') || '/';
+    return new URL(`${homePath}#shrine`, location.origin);
+  };
   function shareUrl(channel) {
     const url = pageUrl();
     url.search = new URLSearchParams({

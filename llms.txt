@@ -1,0 +1,42 @@
+# Kami × Nihongo
+
+> Free browser-based Japanese learning games, daily omikuji kanji fortunes and the pixel-art town of Sakuramiya. Available in 14 languages without downloads or registration.
+
+## Main Pages
+
+- [Shrine Home](https://kamixnihongo.com/)
+- [Games Portal](https://kamixnihongo.com/games.html)
+- [Explore Sakuramiya](https://kamixnihongo.com/world.html)
+- [Privacy Policy](https://kamixnihongo.com/privacy.html)
+
+## Free Japanese Learning Games
+
+- [Amaterasu Learning Runner](https://kamixnihongo.com/games/amaterasu-runner/) · [Play](https://yoootooo.github.io/kami-nihongo-games/) · 1–2 Players · Action / Runner · Hiragana, Katakana, Listening · Beginner
+- [One Question, One Kill](https://kamixnihongo.com/games/one-question-one-kill/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/one-question-one-kill/dist/) · 1–2 Players · Quick-fire Battle · Grammar, Kanji · N5–N3
+- [Cursed Home Run](https://kamixnihongo.com/games/cursed-home-run/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/cursed-home-run/dist/) · 1 Player · Arcade / Launch · Kanji · N5–N3
+- [Kana Drop](https://kamixnihongo.com/games/kana-drop/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/kana-drop/dist/) · 1 Player · Action Puzzle · Hiragana, Katakana, Vocabulary, Kanji · Beginner–N5
+- [Kotodama Adventure](https://kamixnihongo.com/games/kotodama-adventure/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/kotodama-adventure/) · 1 Player · Adventure / Action · Kanji, Vocabulary, Grammar, Reading · N5
+- [日本語魔王](https://kamixnihongo.com/games/nihongo-maou/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/nihongo-maou/dist/) · 1 Player · Battle RPG · Reading · N5–N4
+
+## Multilingual Editions (14 Languages)
+
+- [English](https://kamixnihongo.com/) · [Games](https://kamixnihongo.com/games.html)
+- [日本語](https://kamixnihongo.com/ja/) · [Games](https://kamixnihongo.com/ja/games.html)
+- [Español](https://kamixnihongo.com/es/) · [Games](https://kamixnihongo.com/es/games.html)
+- [简体中文](https://kamixnihongo.com/zh-hans/) · [Games](https://kamixnihongo.com/zh-hans/games.html)
+- [繁體中文](https://kamixnihongo.com/zh-hant/) · [Games](https://kamixnihongo.com/zh-hant/games.html)
+- [한국어](https://kamixnihongo.com/ko/) · [Games](https://kamixnihongo.com/ko/games.html)
+- [Bahasa Indonesia](https://kamixnihongo.com/id/) · [Games](https://kamixnihongo.com/id/games.html)
+- [العربية](https://kamixnihongo.com/ar/) · [Games](https://kamixnihongo.com/ar/games.html)
+- [Português (Brasil)](https://kamixnihongo.com/pt-br/) · [Games](https://kamixnihongo.com/pt-br/games.html)
+- [Tiếng Việt](https://kamixnihongo.com/vi/) · [Games](https://kamixnihongo.com/vi/games.html)
+- [ไทย](https://kamixnihongo.com/th/) · [Games](https://kamixnihongo.com/th/games.html)
+- [Français](https://kamixnihongo.com/fr/) · [Games](https://kamixnihongo.com/fr/games.html)
+- [Deutsch](https://kamixnihongo.com/de/) · [Games](https://kamixnihongo.com/de/games.html)
+- [Русский](https://kamixnihongo.com/ru/) · [Games](https://kamixnihongo.com/ru/games.html)
+
+## Official Channels
+
+- [Instagram](https://www.instagram.com/kami_x_nihongo/)
+- [YouTube](https://www.youtube.com/@kamixnihongo)
+- [TikTok](https://www.tiktok.com/@kami.nihongo)

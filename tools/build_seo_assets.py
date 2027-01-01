@@ -258,7 +258,17 @@ def build_og_world():
     rgb.save(OUT / "og-world.png", optimize=True)
 
 
+def build_game_previews():
+    for source in sorted((ROOT / "assets" / "games").glob("*.webp")):
+        with Image.open(source) as thumb:
+            canvas = create_og_base().convert("RGBA")
+            card = rounded_card(thumb.convert("RGBA"), (984, 554), radius=22)
+            canvas.alpha_composite(card, (108, 38))
+            canvas.convert("RGB").save(OUT / f"og-game-{source.stem}.png", optimize=True)
+
+
 if __name__ == "__main__":
+    build_game_previews()
     build_icons()
     build_og_home()
     build_og_games()

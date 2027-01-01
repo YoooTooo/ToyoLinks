@@ -1,0 +1,222 @@
+# Kami × Nihongo
+
+> Free browser-based Japanese learning games, daily omikuji kanji fortunes and the pixel-art town of Sakuramiya. Available in 14 languages without downloads or registration.
+
+## Main Pages
+
+- [Shrine Home](https://kamixnihongo.com/)
+- [Games Portal](https://kamixnihongo.com/games.html)
+- [Explore Sakuramiya](https://kamixnihongo.com/world.html)
+- [Privacy Policy](https://kamixnihongo.com/privacy.html)
+
+## Free Japanese Learning Games
+
+- [Amaterasu Learning Runner](https://kamixnihongo.com/games/amaterasu-runner/) · [Play](https://yoootooo.github.io/kami-nihongo-games/) · 1–2 Players · Action / Runner · Hiragana, Katakana, Listening · Beginner
+- [One Question, One Kill](https://kamixnihongo.com/games/one-question-one-kill/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/one-question-one-kill/dist/) · 1–2 Players · Quick-fire Battle · Grammar, Kanji · N5–N3
+- [Cursed Home Run](https://kamixnihongo.com/games/cursed-home-run/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/cursed-home-run/dist/) · 1 Player · Arcade / Launch · Kanji · N5–N3
+- [Kana Drop](https://kamixnihongo.com/games/kana-drop/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/kana-drop/dist/) · 1 Player · Action Puzzle · Hiragana, Katakana, Vocabulary, Kanji · Beginner–N5
+- [Kotodama Adventure](https://kamixnihongo.com/games/kotodama-adventure/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/kotodama-adventure/) · 1 Player · Adventure / Action · Kanji, Vocabulary, Grammar, Reading · N5
+- [日本語魔王](https://kamixnihongo.com/games/nihongo-maou/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/nihongo-maou/dist/) · 1 Player · Battle RPG · Reading · N5–N4
+
+## Multilingual Editions (14 Languages)
+
+- [English](https://kamixnihongo.com/) · [Games](https://kamixnihongo.com/games.html)
+- [日本語](https://kamixnihongo.com/ja/) · [Games](https://kamixnihongo.com/ja/games.html)
+- [Español](https://kamixnihongo.com/es/) · [Games](https://kamixnihongo.com/es/games.html)
+- [简体中文](https://kamixnihongo.com/zh-hans/) · [Games](https://kamixnihongo.com/zh-hans/games.html)
+- [繁體中文](https://kamixnihongo.com/zh-hant/) · [Games](https://kamixnihongo.com/zh-hant/games.html)
+- [한국어](https://kamixnihongo.com/ko/) · [Games](https://kamixnihongo.com/ko/games.html)
+- [Bahasa Indonesia](https://kamixnihongo.com/id/) · [Games](https://kamixnihongo.com/id/games.html)
+- [العربية](https://kamixnihongo.com/ar/) · [Games](https://kamixnihongo.com/ar/games.html)
+- [Português (Brasil)](https://kamixnihongo.com/pt-br/) · [Games](https://kamixnihongo.com/pt-br/games.html)
+- [Tiếng Việt](https://kamixnihongo.com/vi/) · [Games](https://kamixnihongo.com/vi/games.html)
+- [ไทย](https://kamixnihongo.com/th/) · [Games](https://kamixnihongo.com/th/games.html)
+- [Français](https://kamixnihongo.com/fr/) · [Games](https://kamixnihongo.com/fr/games.html)
+- [Deutsch](https://kamixnihongo.com/de/) · [Games](https://kamixnihongo.com/de/games.html)
+- [Русский](https://kamixnihongo.com/ru/) · [Games](https://kamixnihongo.com/ru/games.html)
+
+## Official Channels
+
+- [Instagram](https://www.instagram.com/kami_x_nihongo/)
+- [YouTube](https://www.youtube.com/@kamixnihongo)
+- [TikTok](https://www.tiktok.com/@kami.nihongo)
+
+## Amaterasu Learning Runner
+
+[Guide](https://kamixnihongo.com/games/amaterasu-runner/) · [日本語](https://kamixnihongo.com/ja/games/amaterasu-runner/) · [Play](https://yoootooo.github.io/kami-nihongo-games/)
+
+Listen, jump, and run through the shrine course solo or in 2-player online co-op!
+
+音声を聞いてタイミングよくジャンプ！1人でも2人オンライン協力でも神社コースを駆け抜けよう。
+
+1. Listen to the Japanese audio.
+2. Run and jump through the shrine course.
+3. Practice hiragana and katakana as you play.
+
+1人プレイか2人のオンライン協力プレイを選びます。 音声を聞いて、コースを走りながらジャンプします。 ひらがなとカタカナを練習しながら進みます。
+
+Beginner · Hiragana · Katakana · Listening — Beginners can practice hiragana, katakana and listening while running.
+
+初級 · ひらがな · カタカナ · リスニング — 初級者向けに、ひらがな・カタカナと聞き取りを練習できます。
+
+1–2 Players · Action / Runner
+
+1〜2人プレイ · アクション / ランナー
+
+- Is this game free and does it require a download? Yes. Play for free in a browser on a computer or phone, without a download.
+- What Japanese level is this game for? Beginner · Hiragana · Katakana · Listening — Beginners can practice hiragana, katakana and listening while running.
+- Can I play with a friend? Yes. Play alone or with a friend in two-player online co-op.
+
+- 無料で遊べますか？ はい。ダウンロード不要で、パソコンやスマートフォンのブラウザから無料で遊べます。
+- どのレベルの学習者に向いていますか？ 初級 · ひらがな · カタカナ · リスニング — 初級者向けに、ひらがな・カタカナと聞き取りを練習できます。
+- 友達と2人で遊べますか？ はい。1人プレイと2人のオンライン協力プレイに対応しています。
+
+## One Question, One Kill
+
+[Guide](https://kamixnihongo.com/games/one-question-one-kill/) · [日本語](https://kamixnihongo.com/ja/games/one-question-one-kill/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/one-question-one-kill/dist/)
+
+Answer faster than your rival to strike first in 1P CPU or 2P online duels!
+
+相手より速く答えて一撃必殺！1人CPU戦にも2人オンライン対戦にも対応した早押しバトル。
+
+1. Choose a solo battle against the computer or an online match.
+2. Answer before your opponent to attack first.
+3. Try N5 particles and kanji, N4 everyday grammar and N3 grammar in context.
+
+CPUとの1人対戦か2人のオンライン対戦を選びます。 問題を読んで、相手より速く答えましょう。 先に正解すると、相手を攻撃できます。
+
+N5–N3 · Grammar · Kanji — Learners at N5–N3 can practice grammar and kanji through quick answers.
+
+N5〜N3 · 文法 · 漢字 — N5の助詞と漢字、N4の日常文法、N3の文脈に沿った文法を練習できます。
+
+1–2 Players · Quick-fire Battle
+
+1〜2人プレイ · 早押しバトル
+
+- Is this game free and does it require a download? Yes. Play for free in a browser on a computer or phone, without a download.
+- What Japanese level is this game for? N5–N3 · Grammar · Kanji — Learners at N5–N3 can practice grammar and kanji through quick answers.
+- Can I play with a friend? Yes. Play against the computer or against a friend online.
+
+- 無料で遊べますか？ はい。ダウンロード不要で、パソコンやスマートフォンのブラウザから無料で遊べます。
+- どのレベルの学習者に向いていますか？ N5〜N3 · 文法 · 漢字 — N5の助詞と漢字、N4の日常文法、N3の文脈に沿った文法を練習できます。
+- 友達と2人で遊べますか？ はい。1人でCPUと対戦するか、2人でオンライン対戦できます。
+
+## Cursed Home Run
+
+[Guide](https://kamixnihongo.com/games/cursed-home-run/) · [日本語](https://kamixnihongo.com/ja/games/cursed-home-run/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/cursed-home-run/dist/)
+
+Pick kanji readings fast to charge the cannon, launch far, and purify the curse!
+
+漢字の読みを素早く答えて大砲パワーをチャージ！遠くまでぶっ飛ばして呪いを浄化しよう。
+
+1. Read the N5, N4 or N3 kanji on screen.
+2. Answer kanji-reading questions quickly to build power.
+3. Fire the cannon after building power.
+
+N5・N4・N3の漢字の読みを確認します。 読みを素早く答えてパワーをためます。 たまったパワーで大砲を発射します。
+
+N5–N3 · Kanji — Learners at N5–N3 can practice kanji readings.
+
+N5〜N3 · 漢字 — N5からN3の漢字の読みを練習したい学習者に向いています。
+
+1 Player · Arcade / Launch
+
+1人プレイ · アーケード / ぶっ飛ばし
+
+- Is this game free and does it require a download? Yes. Play for free in a browser on a computer or phone, without a download.
+- What Japanese level is this game for? N5–N3 · Kanji — Learners at N5–N3 can practice kanji readings.
+- Can I play with a friend? This is a single-player game.
+
+- 無料で遊べますか？ はい。ダウンロード不要で、パソコンやスマートフォンのブラウザから無料で遊べます。
+- どのレベルの学習者に向いていますか？ N5〜N3 · 漢字 — N5からN3の漢字の読みを練習したい学習者に向いています。
+- 友達と2人で遊べますか？ このゲームは1人用です。
+
+## Kana Drop
+
+[Guide](https://kamixnihongo.com/games/kana-drop/) · [日本語](https://kamixnihongo.com/ja/games/kana-drop/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/kana-drop/dist/)
+
+Catch falling hiragana, katakana, words, and kanji to keep your combo going!
+
+落ちてくるひらがな・カタカナ・単語・漢字をキャッチしてコンボをつなぐ落下パズル！
+
+1. Choose one of four modes.
+2. Catch falling hiragana, katakana, vocabulary or kanji.
+3. Try the sets of 46 hiragana, 46 katakana, 40 words and 40 kanji.
+
+ひらがな・カタカナ・単語・漢字のモードを選びます。 落ちてくる文字や単語をキャッチします。 ひらがな46字、カタカナ46字、単語40語、漢字40字を練習できます。
+
+Beginner–N5 · Hiragana · Katakana · Vocabulary · Kanji — Beginners through N5 learners can practice kana, vocabulary and kanji.
+
+初級〜N5 · ひらがな · カタカナ · 語彙 · 漢字 — 初級からN5の学習者が、かな・語彙・漢字に親しめます。
+
+1 Player · Action Puzzle
+
+1人プレイ · アクションパズル
+
+- Is this game free and does it require a download? Yes. Play for free in a browser on a computer or phone, without a download.
+- What Japanese level is this game for? Beginner–N5 · Hiragana · Katakana · Vocabulary · Kanji — Beginners through N5 learners can practice kana, vocabulary and kanji.
+- Can I play with a friend? This is a single-player game.
+
+- 無料で遊べますか？ はい。ダウンロード不要で、パソコンやスマートフォンのブラウザから無料で遊べます。
+- どのレベルの学習者に向いていますか？ 初級〜N5 · ひらがな · カタカナ · 語彙 · 漢字 — 初級からN5の学習者が、かな・語彙・漢字に親しめます。
+- 友達と2人で遊べますか？ このゲームは1人用です。
+
+## Kotodama Adventure
+
+[Guide](https://kamixnihongo.com/games/kotodama-adventure/) · [日本語](https://kamixnihongo.com/ja/games/kotodama-adventure/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/kotodama-adventure/)
+
+Explore the shrine, solve Japanese puzzles to awaken your powers, and collect treasures!
+
+神社ステージを冒険し、日本語パズルを解いて力を目覚めさせながらお宝を集めよう！
+
+1. Explore the shrine.
+2. Solve kanji, vocabulary, grammar and reading puzzles to unlock powers.
+3. Collect treasures as you explore.
+
+神社を探索します。 漢字・語彙・文法・読解のパズルを解きます。 力を解放して、お宝を集めます。
+
+N5 · Kanji · Vocabulary · Grammar · Reading — N5 learners can practice kanji, vocabulary, grammar and reading.
+
+N5 · 漢字 · 語彙 · 文法 · 読解 — N5の学習者が漢字、語彙、文法、読解を練習できます。
+
+1 Player · Adventure / Action
+
+1人プレイ · 冒険アクション
+
+- Is this game free and does it require a download? Yes. Play for free in a browser on a computer or phone, without a download.
+- What Japanese level is this game for? N5 · Kanji · Vocabulary · Grammar · Reading — N5 learners can practice kanji, vocabulary, grammar and reading.
+- Can I play with a friend? This is a single-player game.
+
+- 無料で遊べますか？ はい。ダウンロード不要で、パソコンやスマートフォンのブラウザから無料で遊べます。
+- どのレベルの学習者に向いていますか？ N5 · 漢字 · 語彙 · 文法 · 読解 — N5の学習者が漢字、語彙、文法、読解を練習できます。
+- 友達と2人で遊べますか？ このゲームは1人用です。
+
+## 日本語魔王
+
+[Guide](https://kamixnihongo.com/games/nihongo-maou/) · [日本語](https://kamixnihongo.com/ja/games/nihongo-maou/) · [Play](https://yoootooo.github.io/kami-nihongo-games/apps/nihongo-maou/dist/)
+
+Charge skills with Japanese reading challenges and defeat the Demon King with your 4-hero party!
+
+読解問題で技ポイントを貯めて必殺技を発動！4人パーティで日本語魔王を討伐するバトルRPG。
+
+1. Set out with a party of four.
+2. Answer 40 N5–N4 reading questions to charge skills.
+3. Use your skills to challenge the demon king.
+
+4人パーティで冒険します。 N5〜N4の読解問題40問に取り組み、スキルをためます。 スキルを使って魔王に挑戦します。
+
+N5–N4 · Reading — Learners at N5–N4 can practice Japanese reading in battle.
+
+N5〜N4 · 読解 — N5〜N4の読解を練習したい学習者に向いています。
+
+1 Player · Battle RPG
+
+1人プレイ · バトルRPG
+
+- Is this game free and does it require a download? Yes. Play for free in a browser on a computer or phone, without a download.
+- What Japanese level is this game for? N5–N4 · Reading — Learners at N5–N4 can practice Japanese reading in battle.
+- Can I play with a friend? This is a single-player game.
+
+- 無料で遊べますか？ はい。ダウンロード不要で、パソコンやスマートフォンのブラウザから無料で遊べます。
+- どのレベルの学習者に向いていますか？ N5〜N4 · 読解 — N5〜N4の読解を練習したい学習者に向いています。
+- 友達と2人で遊べますか？ このゲームは1人用です。

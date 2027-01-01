@@ -1119,3 +1119,106 @@ footer{height:auto;min-height:90px;padding:22px 5vw;flex-wrap:wrap;gap:12px 20px
   .seo-intro{padding:32px 18px}
   footer{height:auto;min-height:78px;padding:18px}
 }
+
+.language-suggestion {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  background:#fffaf0;
+  color:#18271d;
+  font-size:.95rem;
+}
+.language-suggestion a {color:#7c2722;font-weight:700;text-decoration:underline}
+.language-suggestion button {
+  width:44px;
+  height:44px;
+  background:transparent;
+  color:inherit;
+  border:0;
+  font-size:1.4rem;
+  cursor:pointer;
+}
+
+/* Game guides and individual game pages */
+.games-guides, .game-detail-related {margin-block:36px 24px;color:#fffaf0}
+.games-guides h2, .game-detail h2 {margin:0 0 14px;font-size:1.25rem;line-height:1.4}
+.games-guides > div, .game-detail-related > div {
+  display:grid;
+  gap:12px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));
+}
+.games-guides a, .game-detail-related a {
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  min-height:48px;
+  color:#fffaf0;
+  text-align:center;
+  font-weight:700;
+  font-size:.92rem;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.games-guides a {border:1px solid #d7a83d80;border-radius:10px;padding:8px}
+.games-guides a:hover, .game-detail-related a:hover {color:#ffe694}
+.game-detail {overflow-wrap:anywhere}
+.game-detail .back-home {gap:6px}
+[dir="rtl"] .game-detail-play {direction:rtl}
+.game-detail-hero, .game-detail-instructions, .game-detail-faq {
+  background:#fffaf0;
+  color:#17281d;
+  border-radius:18px;
+  padding:clamp(16px,3vw,32px);
+  margin-bottom:18px;
+  line-height:1.7;
+}
+.game-detail-hero, .game-detail-instructions {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(16px,3vw,36px);
+  align-items:center;
+}
+.game-detail-hero img, .game-detail-related img {
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:16/9;
+  object-fit:cover;
+  border-radius:12px;
+}
+.game-detail-hero .eyebrow {font-size:.9rem;color:#8b241e;font-weight:700;margin:0}
+.game-detail-hero h1 {font-size:clamp(1.6rem,3.2vw,2.7rem);line-height:1.16;margin:8px 0}
+.game-detail-hero ul {list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0}
+.game-detail-hero li {padding:4px 10px;border-radius:16px;background:#f3e9ce;font-size:.85rem}
+.game-detail-play {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:52px;
+  padding:12px;
+  border-radius:10px;
+  background:#a92f28;
+  color:white;
+  font-weight:800;
+  text-decoration:none;
+}
+.game-detail-play:hover {background:#842621}
+.game-detail-instructions ol {padding-inline-start:1.6em;margin:0}
+.game-detail-instructions li::marker {font-weight:bold;color:#a92f28}
+.game-detail-instructions p {margin:0}
+.game-detail-faq details {border-top:1px solid #d9caaa}
+.game-detail-faq summary {padding-block:13px;font-weight:700;cursor:pointer}
+.game-detail-faq p {margin:0 0 14px}
+.game-detail-related a {justify-content:start;gap:10px}
+.game-detail :focus-visible,.games-guides a:focus-visible {outline:3px solid #d7a83d;outline-offset:3px}
+[dir="rtl"] .game-detail .back-home span {transform:scaleX(-1);display:inline-block}
+@media (min-width:800px) {
+  .game-detail-hero,.game-detail-instructions {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-detail-instructions {align-items:start}
+}
+@media (max-width:480px) {
+  .game-detail-related > div {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .game-detail .games-lang-slot {max-width:100%}
+  .game-detail .language-picker {flex-wrap:wrap}
+}

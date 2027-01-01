@@ -1189,6 +1189,8 @@
   }
   function currentPage(){
     const p=location.pathname;
+    const detail=p.match(/\/games\/([a-z0-9-]+)\/(?:index\.html)?$/);
+    if(detail&&document.body?.classList.contains('game-detail'))return {type:'game-detail',gameId:detail[1]};
     if(p.endsWith('/world.html'))return'world';
     if(p.endsWith('/games.html'))return'games';
     if(p.endsWith('/privacy.html'))return'privacy';
@@ -1199,24 +1201,30 @@
     const mapped=loc==='ja-hira'?'ja':loc;
     const slug=seoSlugs[mapped]??'';
     const prefix=slug?`/${slug}`:'';
+    if(page.type==='game-detail')return`${prefix}/games/${page.gameId}/`;
     if(page==='games')return`${prefix}/games.html`;
     if(page==='world')return`${prefix}/world.html`;
     return`${prefix}/`;
   }
-  function detect(){
-    const fixed=urlLocale();
-    const saved=localStorage.getItem('kami-nihongo-language');
-    if(fixed){
-      if(fixed==='ja'&&saved==='ja-hira')return'ja-hira';
-      return fixed;
-    }
-    if(locales.includes(saved))return saved;
+  function savedLanguage(){
+    try{return localStorage.getItem('kami-nihongo-language')}catch{return null}
+  }
+  function saveLanguage(code){
+    try{localStorage.setItem('kami-nihongo-language',code)}catch{}
+  }
+  function browserLanguage(){
     for(const language of navigator.languages||[navigator.language]){
       if(/^zh-(TW|HK|MO|Hant)/i.test(language))return'zh-Hant';
       if(/^zh/i.test(language))return'zh-Hans';
       const short=language?.split('-')[0].toLowerCase();if(short==='pt')return 'pt-BR';if(locales.includes(short))return short;
     }
     return'en';
+  }
+  function detect(){
+    const fixed=urlLocale();
+    const saved=savedLanguage();
+    if(fixed==='ja'&&saved==='ja-hira')return 'ja-hira';
+    return fixed||(locales.includes(saved)?saved:browserLanguage());
   }
   let locale=detect();
   function t(key,vars){
@@ -1245,8 +1253,52 @@
     document.documentElement.dir=locale==='ar'?'rtl':'ltr';
     applyData();document.documentElement.lang=locale.startsWith('ja')?'ja':locale;
   }
-  function selector(){const wrap=document.createElement('label');wrap.className='language-picker';wrap.innerHTML='<span></span><select></select>';wrap.querySelector('span').textContent=t('language');const select=wrap.querySelector('select');select.setAttribute('aria-label',t('language'));for(const code of locales){const option=document.createElement('option');option.value=code;option.textContent=names[code];select.appendChild(option)}select.value=locale;select.addEventListener('change',()=>{const next=select.value;if(!locales.includes(next))return;const page=currentPage();if(page!=='privacy'){const targetUrl=pageUrl(page,next);const normalizedCurrent=location.pathname.replace(/\/index\.html$/,'/');if(targetUrl!==normalizedCurrent&&next!=='ja-hira'){try{localStorage.setItem('kami-nihongo-language',next)}catch{}location.href=targetUrl;return}}set(next)});return wrap}
-  function set(next){if(!locales.includes(next))return;locale=next;try{localStorage.setItem('kami-nihongo-language',locale)}catch{}document.querySelectorAll('.language-picker').forEach(node=>node.remove());mount();bindPage();window.dispatchEvent(new CustomEvent('languagechange',{detail:{locale}}))}
+  function selector(){const wrap=document.createElement('label');wrap.className='language-picker';wrap.innerHTML='<span></span><select></select>';wrap.querySelector('span').textContent=t('language');const select=wrap.querySelector('select');select.setAttribute('aria-label',t('language'));for(const code of locales){const option=document.createElement('option');option.value=code;option.textContent=names[code];select.appendChild(option)}select.value=locale;select.addEventListener('change',()=>chooseLanguage(select.value));return wrap}
+  function chooseLanguage(next){
+    if(!locales.includes(next))return;
+    document.querySelector('.language-suggestion')?.remove();
+    const page=currentPage();
+    const target=pageUrl(page,next);
+    if(page!=='privacy'&&target!==location.pathname.replace(/\/index\.html$/,'/')){
+      saveLanguage(next);
+      location.href=target+location.hash;
+      return;
+    }
+    set(next);
+  }
+  function suggestLanguage(){
+    const shell=document.querySelector('.home-shell');
+    if(!shell||locale!=='en'||savedLanguage())return;
+    try{if(localStorage.getItem('kami-language-suggested'))return}catch{}
+    const code=browserLanguage();
+    if(code==='en')return;
+    const bar=document.createElement('div');
+    bar.className='language-suggestion';
+    const link=document.createElement('a');
+    link.href=pageUrl('home',code);
+    link.addEventListener('click',()=>saveLanguage(code));
+    link.lang=code;
+    link.textContent=names[code];
+    const close=document.createElement('button');
+    close.type='button';
+    close.textContent='×';
+    close.setAttribute('aria-label','Dismiss language suggestion');
+    close.addEventListener('click',()=>{saveLanguage('en');bar.remove()});
+    bar.append('View in ',link,close);
+    shell.prepend(bar);
+    try{localStorage.setItem('kami-language-suggested','1')}catch{}
+  }
+  function set(next){if(!locales.includes(next))return;locale=next;saveLanguage(locale);document.querySelectorAll('.language-picker').forEach(node=>node.remove());mount();bindPage();window.dispatchEvent(new CustomEvent('languagechange',{detail:{locale}}))}
   function mount(){const anchor=document.querySelector('.social-links,.privacy-link');const portalSlot=document.querySelector('.games-lang-slot');const side=selector();if(anchor)anchor.before(side);else if(portalSlot){side.classList.add('is-inline');portalSlot.appendChild(side)}else{side.classList.add('is-standalone');document.body.prepend(side)}const mobileHeader=document.querySelector('.mobile-header .menu-toggle');if(mobileHeader){const mobile=selector();mobile.classList.add('is-mobile');mobileHeader.before(mobile)}}
-  window.I18N={t,entity,pageUrl,get locale(){return locale},set,apply:applyData};document.addEventListener('DOMContentLoaded',()=>{mount();bindPage()});
+  window.I18N={t,entity,pageUrl,get locale(){return locale},set,apply:applyData};document.addEventListener('DOMContentLoaded',()=>{
+    mount();
+    bindPage();
+    suggestLanguage();
+    document.querySelectorAll('.seo-lang-nav a').forEach(link=>{
+      link.addEventListener('click',()=>{
+        const code=slugToLocale[link.pathname.split('/')[1]]||'en';
+        saveLanguage(code==='ja'&&savedLanguage()==='ja-hira'?'ja-hira':code);
+      });
+    });
+  });
 })();

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { asia } from './seo-games-asia.mjs';
+import { west } from './seo-games-west.mjs';
 /**
  * Build multilingual SEO pages, sitemap.xml, and robots.txt for Kami x Nihongo.
  *
@@ -6,6 +8,7 @@
  *  - Root English pages (x-default): /index.html, /games.html, /world.html
  *  - 13 localized subdirectories: /<slug>/index.html, /<slug>/games.html, /<slug>/world.html
  *  - Updated /privacy.html head metadata and /games/grammar-battle/index.html noindex
+ *  - Six game guides per locale, AI references and the IndexNow key
  *  - /sitemap.xml (with full xhtml:link hreflang clusters) and /robots.txt
  */
 
@@ -17,6 +20,7 @@ import { SEO_LOCALES, SITE_NAME, SITE_ORIGIN, SOCIAL_URLS } from './seo-config.m
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const copy = { ...asia, ...west };
 
 function esc(value) {
   return String(value ?? '')
@@ -87,7 +91,8 @@ function pagePath(slug, page) {
   if (page === 'games') return `${prefix}/games.html`;
   if (page === 'world') return `${prefix}/world.html`;
   if (page === 'privacy') return '/privacy.html';
-  return `${prefix}/`;
+  if (page === 'home') return `${prefix}/`;
+  return `${prefix}/games/${page}/`;
 }
 
 function pageUrl(slug, page) {
@@ -373,6 +378,197 @@ ${buildSeoIntroSection(locale, locale.home, 'h1')}
 `;
 }
 
+function socialMeta(locale, title, description, canonical, ogImage, alt) {
+  return `  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="${SITE_NAME}">
+  <meta property="og:title" content="${esc(title)}">
+  <meta property="og:description" content="${esc(description)}">
+  <meta property="og:url" content="${canonical}">
+  <meta property="og:image" content="${ogImage}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${esc(alt)}">
+  <meta property="og:locale" content="${locale.ogLocale}">
+${buildOgLocaleAlternates(locale)}
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${esc(title)}">
+  <meta name="twitter:description" content="${esc(description)}">
+  <meta name="twitter:image" content="${ogImage}">
+  <meta name="twitter:image:alt" content="${esc(alt)}">`;
+}
+
+function detailCopy(locale, game, tr, data) {
+  const c = locale.code;
+  const { guides, how, practice, faq, related, free, costQ, costA, levelQ, playersQ,
+    solo, coop, versus, games } = copy[c];
+  const { keywords, description, steps, audience } = games[game.id];
+  const level = tr(c, game.levelKey);
+  const skills = game.learningSkills.map(skill => tr(c, data.skillLabelKeys[skill]));
+  const lead = tr(c, game.descriptionKey);
+  const learning = `${level} · ${skills.join(' · ')} — ${audience}`;
+  const multiplayer = game.learningSkills.includes('listening') ? coop : versus;
+  const mode = game.playerCounts.length === 1 ? solo : multiplayer;
+  const players = formatPlayersStatic(tr, data, c, game);
+  return {
+    guides, how, practice, faq, related, free, skills, level, lead, learning,
+    genre: tr(c, game.genreKey), players,
+    title: `${game.title} — ${keywords} | ${SITE_NAME}`,
+    description: `${game.title} — ${description}`,
+    steps,
+    questions: [[costQ, costA], [levelQ, learning], [playersQ, mode]]
+  };
+}
+
+function gameLinks(locale, catalog, current) {
+  return catalog.filter(game => game !== current).map(game => {
+    const image = current ? `<img src="${game.thumbnail}" width="640" height="360" alt="">` : '';
+    return `<a href="${pagePath(locale.slug, game.id)}">${image}<bdi>${esc(game.title)}</bdi></a>`;
+  }).join('\n');
+}
+
+function detailSchema(locale, game, info, canonical, image, tr) {
+  const crumbs = [
+    [tr(locale.code, 'shrineHome'), pageUrl(locale.slug, 'home')],
+    [tr(locale.code, 'games'), pageUrl(locale.slug, 'games')],
+    [game.title, canonical]
+  ];
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      { '@type': 'Organization', '@id': `${SITE_ORIGIN}/#organization`, name: SITE_NAME, url: SITE_ORIGIN },
+      {
+        '@type': 'VideoGame', name: game.title, description: info.description,
+        url: game.href, mainEntityOfPage: canonical, image, genre: info.genre,
+        gamePlatform: 'Web Browser', applicationCategory: 'Game', operatingSystem: 'Any',
+        isAccessibleForFree: true, inLanguage: locale.hreflang, educationalLevel: info.level,
+        numberOfPlayers: { '@type': 'QuantitativeValue', minValue: Math.min(...game.playerCounts), maxValue: Math.max(...game.playerCounts) },
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', url: game.href },
+        publisher: { '@id': `${SITE_ORIGIN}/#organization` }
+      },
+      {
+        '@type': 'FAQPage', inLanguage: locale.hreflang,
+        mainEntity: info.questions.map(([name, text]) => ({
+          '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text }
+        }))
+      },
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item }))
+      }
+    ]
+  };
+}
+
+function buildGameDetail(locale, game, tr, data) {
+  const c = locale.code;
+  const info = detailCopy(locale, game, tr, data);
+  const canonical = pageUrl(locale.slug, game.id);
+  const ogImage = `${SITE_ORIGIN}/assets/seo/og-game-${game.id}.png`;
+  const gamesHref = pagePath(locale.slug, 'games');
+  const chips = [info.players, info.free, ...info.skills];
+  return `<!DOCTYPE html>
+<html lang="${locale.hreflang}" dir="${locale.dir}" data-seo-locale="${c}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>${esc(info.title)}</title>
+  <meta name="description" content="${esc(info.description)}">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="${canonical}">
+${buildHreflangLinks(game.id)}
+${socialMeta(locale, info.title, info.description, canonical, ogImage, game.title)}
+${buildCommonIcons()}
+  <link rel="stylesheet" href="/style.css">
+${buildJsonLd(detailSchema(locale, game, info, canonical, ogImage, tr))}
+  <script src="/analytics.js"></script>
+  <script src="/i18n.js" defer></script>
+  <script src="/support-config.js" defer></script>
+  <script src="/support-ui.js" defer></script>
+</head>
+<body class="games-page game-detail">
+  <main class="games-shell">
+    <div class="games-topbar">
+      <a class="back-home" href="${gamesHref}"><span aria-hidden="true">←</span> ${esc(tr(c,'games'))}</a>
+      <div class="games-lang-slot"></div>
+    </div>
+    <header class="game-detail-hero">
+      <img width="640" height="360" src="${game.thumbnail}" alt="${esc(tr(c,game.thumbnailAltKey))}" fetchpriority="high">
+      <div>
+        <p class="eyebrow">${esc(info.genre)} · ${esc(info.level)}</p>
+        <h1>${esc(game.title)}</h1>
+        <p>${esc(info.lead)}</p>
+        <ul>${chips.map(chip => `<li>${esc(chip)}</li>`).join('')}</ul>
+        <a class="game-detail-play" href="${esc(game.href)}" data-game-id="${game.id}" target="_blank" rel="noopener noreferrer">▶ ${esc(tr(c,'playNow'))}</a>
+      </div>
+    </header>
+    <section class="game-detail-instructions">
+      <div><h2>${esc(info.how)}</h2><ol>${info.steps.map(step => `<li>${esc(step)}</li>`).join('')}</ol></div>
+      <div><h2>${esc(info.practice)}</h2><p>${esc(info.learning)}</p></div>
+    </section>
+    <section class="game-detail-faq">
+      <h2>${esc(info.faq)}</h2>
+      ${info.questions.map(([q,a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('\n      ')}
+    </section>
+    <section class="game-detail-related">
+      <h2>${esc(info.related)}</h2>
+      <div>${gameLinks(locale,data.catalog,game)}</div>
+    </section>
+    <nav class="games-links" aria-label="${esc(tr(c,'portalFooterNav'))}">
+      <a href="${pagePath(locale.slug,'home')}">${esc(tr(c,'shrineHome'))}</a>
+      <a href="${gamesHref}">${esc(tr(c,'games'))}</a>
+      <a href="${pagePath(locale.slug,'world')}">${esc(tr(c,'explore'))}</a>
+      <button type="button" class="games-support-link" data-open-support="game_detail">${esc(tr(c,'supportFooterLink'))}</button>
+      <a href="/privacy.html">${esc(tr(c,'privacy'))}</a>
+    </nav>
+    ${buildLangNav(locale, game.id)}
+  </main>
+  <script>
+    const playButton = document.querySelector('.game-detail-play');
+    playButton.addEventListener('click', () => {
+      window.gtag?.('event', 'game_launch', {
+        game_id: playButton.dataset.gameId, source: 'game_detail', entry_point: 'game_detail'
+      });
+    });
+  </script>
+</body>
+</html>
+`;
+}
+
+function buildReferences(tr, data) {
+  const summary = [
+    `# ${SITE_NAME}`,
+    '> Free browser-based Japanese learning games, daily omikuji kanji fortunes and the pixel-art town of Sakuramiya. Available in 14 languages without downloads or registration.',
+    '## Main Pages',
+    [`- [Shrine Home](${SITE_ORIGIN}/)`, `- [Games Portal](${SITE_ORIGIN}/games.html)`,
+      `- [Explore Sakuramiya](${SITE_ORIGIN}/world.html)`, `- [Privacy Policy](${SITE_ORIGIN}/privacy.html)`].join('\n'),
+    '## Free Japanese Learning Games',
+    data.catalog.map(game => {
+      const i = detailCopy(SEO_LOCALES[0],game,tr,data);
+      return `- [${game.title}](${pageUrl('',game.id)}) · [Play](${game.href}) · ${i.players} · ${i.genre} · ${i.skills.join(', ')} · ${i.level}`;
+    }).join('\n'),
+    '## Multilingual Editions (14 Languages)',
+    SEO_LOCALES.map(loc => `- [${loc.nativeName}](${pageUrl(loc.slug,'home')}) · [Games](${pageUrl(loc.slug,'games')})`).join('\n'),
+    '## Official Channels',
+    Object.entries(SOCIAL_URLS).map(([key,url]) => `- [${({youtube:'YouTube',instagram:'Instagram',tiktok:'TikTok'})[key]}](${url})`).join('\n')
+  ].join('\n\n');
+  const sections = data.catalog.map(game => {
+    const en = detailCopy(SEO_LOCALES.find(loc => loc.code === 'en'), game, tr, data);
+    const ja = detailCopy(SEO_LOCALES.find(loc => loc.code === 'ja'), game, tr, data);
+    return [
+      `## ${game.title}`, `[Guide](${pageUrl('',game.id)}) · [日本語](${pageUrl('ja',game.id)}) · [Play](${game.href})`,
+      en.lead, ja.lead, en.steps.map((step,i) => `${i+1}. ${step}`).join('\n'),
+      ja.steps.join(' '), en.learning, ja.learning,
+      en.players + ' · ' + en.genre, ja.players + ' · ' + ja.genre,
+      en.questions.map(([q,a]) => `- ${q} ${a}`).join('\n'),
+      ja.questions.map(([q,a]) => `- ${q} ${a}`).join('\n')
+    ].join('\n\n');
+  });
+  fs.writeFileSync(path.join(ROOT,'llms.txt'), summary + '\n');
+  fs.writeFileSync(path.join(ROOT,'llms-full.txt'), [summary,...sections].join('\n\n') + '\n');
+}
+
+
 function buildGamesHtml(locale, tr, gamesData) {
   const c = locale.code;
   const canonical = pageUrl(locale.slug, 'games');
@@ -420,22 +616,7 @@ function buildGamesHtml(locale, tr, gamesData) {
   <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">\n  <meta name="yandex-verification" content="91f64d13fcbd80e8">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('games')}
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="${SITE_NAME}">
-  <meta property="og:title" content="${esc(locale.games.title)}">
-  <meta property="og:description" content="${esc(locale.games.description)}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${ogImage}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${esc(locale.games.ogAlt)}">
-  <meta property="og:locale" content="${locale.ogLocale}">
-${buildOgLocaleAlternates(locale)}
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="${esc(locale.games.title)}">
-  <meta name="twitter:description" content="${esc(locale.games.description)}">
-  <meta name="twitter:image" content="${ogImage}">
-  <meta name="twitter:image:alt" content="${esc(locale.games.ogAlt)}">
+${socialMeta(locale, locale.games.title, locale.games.description, canonical, ogImage, locale.games.ogAlt)}
 ${buildCommonIcons()}
   <link rel="stylesheet" href="/style.css">
 ${buildJsonLd(buildGamesJsonLd(locale, tr, gamesData))}
@@ -467,6 +648,11 @@ ${buildJsonLd(buildGamesJsonLd(locale, tr, gamesData))}
     <div class="game-grid" id="games-grid">
 ${cardsHtml}
     </div>
+
+    <section class="games-guides">
+      <h2>${esc(copy[c].guides)}</h2>
+      <div>${gameLinks(locale, gamesData.catalog)}</div>
+    </section>
 
     <section class="games-empty" id="games-empty" role="status" aria-live="polite" hidden>
       <p class="games-empty-message">${esc(tr(c, 'emptyGames'))}</p>
@@ -599,6 +785,7 @@ function updatePrivacyHtml() {
     <meta property="og:image" content="${ogImage}">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="${SEO_LOCALES[0].ogLocale}">
     <meta name="twitter:card" content="summary_large_image">
 ${buildCommonIcons().replaceAll(/^  /gm, '    ')}
 ${jsonLd.replace(/^  /, '    ')}`;
@@ -621,11 +808,12 @@ function updateGrammarBattleNoindex() {
   }
 }
 
-function buildSitemapXml() {
+function buildSitemapXml(catalog) {
   const pages = [
     { page: 'home', priority: '1.0', changefreq: 'weekly' },
     { page: 'games', priority: '0.9', changefreq: 'weekly' },
-    { page: 'world', priority: '0.8', changefreq: 'monthly' }
+    { page: 'world', priority: '0.8', changefreq: 'monthly' },
+    ...catalog.map(game => ({ page: game.id, priority: '0.8', changefreq: 'monthly' }))
   ];
 
   const entries = [];
@@ -680,13 +868,22 @@ function main() {
     fs.writeFileSync(path.join(dir, 'index.html'), buildHomeHtml(locale, tr, gamesData), 'utf8');
     fs.writeFileSync(path.join(dir, 'games.html'), buildGamesHtml(locale, tr, gamesData), 'utf8');
     fs.writeFileSync(path.join(dir, 'world.html'), buildWorldHtml(locale, tr), 'utf8');
-    written += 3;
+    for (const game of gamesData.catalog) {
+      const gameDir = path.join(dir, 'games', game.id);
+      fs.mkdirSync(gameDir, { recursive: true });
+      fs.writeFileSync(path.join(gameDir, 'index.html'), buildGameDetail(locale, game, tr, gamesData));
+    }
+    written += 3 + gamesData.catalog.length;
   }
 
+  buildReferences(tr, gamesData);
+  const key = fs.readFileSync(path.join(__dirname, 'indexnow-key.txt'), 'utf8').trim();
+  if (!/^[a-z0-9]{32}$/i.test(key)) throw new Error('Invalid IndexNow key');
+  fs.writeFileSync(path.join(ROOT, key + '.txt'), key);
   updatePrivacyHtml();
   updateGrammarBattleNoindex();
 
-  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemapXml(), 'utf8');
+  fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), buildSitemapXml(gamesData.catalog), 'utf8');
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), buildRobotsTxt(), 'utf8');
 
   console.log(`Generated ${written} localized HTML pages across ${SEO_LOCALES.length} languages, plus privacy.html, grammar-battle noindex, sitemap.xml, and robots.txt.`);

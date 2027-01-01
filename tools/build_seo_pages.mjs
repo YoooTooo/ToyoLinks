@@ -17,7 +17,6 @@ import { SEO_LOCALES, SITE_NAME, SITE_ORIGIN, SOCIAL_URLS } from './seo-config.m
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const TODAY = new Date().toISOString().slice(0, 10);
 
 function esc(value) {
   return String(value ?? '')
@@ -315,7 +314,7 @@ function buildHomeHtml(locale, tr, gamesData) {
   const gamesHref = pagePath(locale.slug, 'games');
   const worldHref = pagePath(locale.slug, 'world');
   const ogImage = `${SITE_ORIGIN}/assets/seo/og-home.png`;
-  const seoAttr = locale.slug ? ` data-seo-locale="${locale.code}"` : '';
+  const seoAttr = ` data-seo-locale="${locale.code}"`;
 
   const modalOptions = gamesData.catalog
     .map((game) => {
@@ -332,7 +331,7 @@ function buildHomeHtml(locale, tr, gamesData) {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${esc(locale.home.title)}</title>
   <meta name="description" content="${esc(locale.home.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">' : ''}
+  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">\n  <meta name="yandex-verification" content="91f64d13fcbd80e8">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('home')}
   <meta property="og:type" content="website">
@@ -380,7 +379,7 @@ function buildGamesHtml(locale, tr, gamesData) {
   const homeHref = pagePath(locale.slug, 'home');
   const worldHref = pagePath(locale.slug, 'world');
   const ogImage = `${SITE_ORIGIN}/assets/seo/og-games.png`;
-  const seoAttr = locale.slug ? ` data-seo-locale="${locale.code}"` : '';
+  const seoAttr = ` data-seo-locale="${locale.code}"`;
 
   const cardsHtml = gamesData.catalog
     .map((game, index) => {
@@ -418,7 +417,7 @@ function buildGamesHtml(locale, tr, gamesData) {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${esc(locale.games.title)}</title>
   <meta name="description" content="${esc(locale.games.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">' : ''}
+  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">\n  <meta name="yandex-verification" content="91f64d13fcbd80e8">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('games')}
   <meta property="og:type" content="website">
@@ -493,7 +492,7 @@ function buildWorldHtml(locale, tr) {
   const homeHref = pagePath(locale.slug, 'home');
   const gamesHref = pagePath(locale.slug, 'games');
   const ogImage = `${SITE_ORIGIN}/assets/seo/og-world.png`;
-  const seoAttr = locale.slug ? ` data-seo-locale="${locale.code}"` : '';
+  const seoAttr = ` data-seo-locale="${locale.code}"`;
 
   return `<!DOCTYPE html>
 <html lang="${locale.hreflang}" dir="${locale.dir}"${seoAttr}>
@@ -502,7 +501,7 @@ function buildWorldHtml(locale, tr) {
   <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
   <title>${esc(locale.world.title)}</title>
   <meta name="description" content="${esc(locale.world.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">' : ''}
+  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">\n  <meta name="yandex-verification" content="91f64d13fcbd80e8">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('world')}
   <meta property="og:type" content="website">
@@ -641,7 +640,6 @@ function buildSitemapXml() {
     for (const loc of SEO_LOCALES) {
       entries.push(`  <url>
     <loc>${pageUrl(loc.slug, page)}</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>${changefreq}</changefreq>
     <priority>${priority}</priority>
 ${alternates}
@@ -651,7 +649,6 @@ ${alternates}
 
   entries.push(`  <url>
     <loc>${SITE_ORIGIN}/privacy.html</loc>
-    <lastmod>${TODAY}</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>`);

@@ -332,7 +332,7 @@ function buildHomeHtml(locale, tr, gamesData) {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${esc(locale.home.title)}</title>
   <meta name="description" content="${esc(locale.home.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('home')}
   <meta property="og:type" content="website">
@@ -418,7 +418,7 @@ function buildGamesHtml(locale, tr, gamesData) {
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>${esc(locale.games.title)}</title>
   <meta name="description" content="${esc(locale.games.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('games')}
   <meta property="og:type" content="website">
@@ -502,7 +502,7 @@ function buildWorldHtml(locale, tr) {
   <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
   <title>${esc(locale.world.title)}</title>
   <meta name="description" content="${esc(locale.world.description)}">
-  <meta name="robots" content="index,follow,max-image-preview:large">
+  <meta name="robots" content="index,follow,max-image-preview:large">${locale.slug === '' ? '\n  <meta name="naver-site-verification" content="f8265d660b6dd83834d4365be8b22b08cbe4bee3">' : ''}
   <link rel="canonical" href="${canonical}">
 ${buildHreflangLinks('world')}
   <meta property="og:type" content="website">
